@@ -16,10 +16,8 @@
     "limit": "A photograph cannot confirm fibre, dye, workshop, age or legal origin."
   },
   "Theme": {
-    "label": "Theme",
-    "light": "Light",
-    "dark": "Dark",
-    "system": "System"
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme"
   },
   "Offline": {
     "eyebrow": "Offline",
