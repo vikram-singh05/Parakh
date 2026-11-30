@@ -1,19 +1,33 @@
 # Parakh
 
-Parakh is an inspection assistant for Indian handicrafts. A buyer photographs an object from several angles, and the app compares the visible features with curator-verified reference pieces. The result is a bounded report with indicators, one band, GI information, next steps and a plain statement of limits.
+**Photo-based inspection assistant for Indian handicrafts.** Compare visible details with curator-verified reference pieces and see what a photograph can — and cannot — prove.
 
-It does **not** certify an object as authentic or fake, and it does not replace a conservator, laboratory or the GI authority.
+Parakh produces a bounded report with feature observations, one calculated band, nearest references, GI information, next steps and explicit limits. It does **not** certify an object as authentic or fake, and it does not replace a conservator, laboratory or the GI authority.
 
-## Start here
+## What it looks like
 
-If you are opening this project for the first time:
+| Landing page                                                                                                               | Inspection capture                                                                                                              | Craft record                                                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Landing page with a Banarasi brocade reference photograph](docs/screenshots/landing.png)](docs/screenshots/landing.png) | [![Three required photograph slots in the inspection capture flow](docs/screenshots/inspect.png)](docs/screenshots/inspect.png) | [![Banarasi brocade craft record with GI status and visible-feature guidance](docs/screenshots/craft-detail.png)](docs/screenshots/craft-detail.png) |
 
-1. Read [What this project does](#what-this-project-does).
-2. Follow [Setup](#setup) to run it locally.
-3. Use [How to use Parakh](#how-to-use-parakh) for the buyer, curator and PDF/PWA flows.
-4. Run the [submission checks](#submission-checks) before you submit or demo.
+These are real screenshots from a local run, not mockups. The public pages use the curated JSON fallback when no database is connected; the report and curator flows need the external services listed below.
 
-The app runs on Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL/Neon with pgvector, Drizzle ORM, Better Auth, Vercel Blob and Gemini. The interface is English-only.
+## Quick start
+
+Requires Node.js 20.9 or newer. The full inspection flow also needs PostgreSQL with pgvector, a private Vercel Blob store and a Gemini API key.
+
+```bash
+git clone https://github.com/vikram-singh05/Parakh.git
+cd Parakh
+npm install
+cp .env.example .env.local
+# Fill .env.local from the table in Setup, then:
+npm run dev
+```
+
+Open <http://localhost:3000>. Public craft pages build from the reviewed JSON files without a database; `/gi`, sign-in, uploads and reports need the real services. See [Setup](#setup) for the complete configuration and [How to use Parakh](#how-to-use-parakh) for the buyer and curator flows.
+
+Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL/Neon with pgvector, Drizzle ORM, Better Auth, Vercel Blob and Gemini. The interface is English-only. The [project report](docs/Parakh_Project_Report.pdf) is included in the repository.
 
 ## What this project does
 
@@ -25,7 +39,8 @@ There are three kinds of users:
 
 The important product rule is that the report separates **what the photographs show** from **what they cannot show**. A band is calculated by versioned code from visible-feature indicators and reference similarity; the vision model never chooses the band. A “consistent” result is not an authenticity certificate.
 
-Main routes:
+<details>
+<summary>Main routes</summary>
 
 | Route                                                  | What it is for                                        |
 | ------------------------------------------------------ | ----------------------------------------------------- |
@@ -43,6 +58,8 @@ Main routes:
 | `/console/audit`                                       | Admin-only audit log                                  |
 | `/offline`                                             | Offline fallback for the public encyclopedia          |
 
+</details>
+
 ## Setup
 
 ### 1. Prerequisites
@@ -58,8 +75,8 @@ If you do not have the external services yet, you can still run the public pages
 ### 2. Install
 
 ```bash
-git clone <your-repository-url>
-cd "React Project"
+git clone https://github.com/vikram-singh05/Parakh.git
+cd Parakh
 npm install
 ```
 
@@ -214,6 +231,7 @@ drizzle/                 Committed SQL migrations
 tests/unit/              Vitest tests
 tests/e2e/               Playwright tests
 docs/                    Architecture, decisions, evaluation, demo and viva notes
+docs/screenshots/        Real screenshots of the public pages from a local run
 ```
 
 Key design pieces:
@@ -246,7 +264,7 @@ Key design pieces:
 | `npm run format`             | Format with Prettier                                                |
 | `npm run format:check`       | Check formatting                                                    |
 
-## Submission checks
+## Build and test
 
 Run these from the project root:
 
@@ -260,11 +278,10 @@ npm run build
 
 Expected result: formatting passes, no TypeScript or ESLint errors, all unit tests pass, and the production build completes. The current checkout has **114 passing unit tests across 20 files**. Build-time public craft pages use the curated JSON fallback when a database is not reachable; that is expected for a clean build, not a build failure.
 
-Before submitting:
+Before a demo or submission:
 
 - Confirm `.env.local` is **not** included in the submitted folder or archive.
 - Exclude `node_modules/`, `.next/` and local logs; submit the source, `package-lock.json`, migrations, data and docs instead.
-- Replace any remaining placeholder deployment or repository links in your own copy.
 - Check that `ADMIN_EMAIL` is either set deliberately or blank.
 - Open `/`, `/crafts`, one craft detail, `/gi`, `/inspect`, `/privacy` and `/offline` once.
 - If you have a database, run `npm run verify-data` and check `/gi` shows published records rather than the database-unavailable state.
@@ -298,8 +315,11 @@ Start on another port, for example `npm run dev -- -p 3001`, and update `BETTER_
 
 - The scoring and quality thresholds are first-pass values, not calibrated on a labelled evaluation set. The report shows the scoring version so a result can be read against the rules that produced it.
 - The held-out evaluation is designed and its harness is tested, but it has not been run because `data/eval` has no images or curator labels in this checkout. No accuracy, agreement or false-reassurance number is claimed.
-- Screenshots are not committed. If you add them, take them from a seeded build; do not use stock images.
 - No real Vercel, Neon or Blob deployment is included. The local build, unit tests and browser checks are real; production migrations, live uploads and a deployed smoke test were not run here.
+
+<details>
+<summary>More scope notes</summary>
+
 - The CSP still needs `'unsafe-inline'` for Next.js and the current Tailwind output. Framing, objects, cross-origin forms and non-self connections are blocked.
 - The loupe was checked by type/build, not by a full pointer and keyboard interaction sweep.
 - There is no role-management screen. Roles are promoted deliberately through SQL, not through a browser field.
@@ -307,6 +327,8 @@ Start on another port, for example `npm run dev -- -p 3001`, and update `BETTER_
 - The review queue migration and request/response flow were not exercised against a migrated database in this checkout.
 - The PWA manifest and service worker are unit-checked and were served by the production build, but the app was not installed on a physical device and a full offline transition was not exercised. Pages must be visited online once before they can be read offline.
 - The interface is English-only. There is no language switcher or second message catalogue.
+
+</details>
 
 ## Documentation
 
