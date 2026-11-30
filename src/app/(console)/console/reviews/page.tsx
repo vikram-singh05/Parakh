@@ -93,7 +93,7 @@ export default async function ConsoleReviewsPage({
                   maxLength={2000}
                   aria-describedby={`note-hint-${review.inspectionId}`}
                   rows={4}
-                  className="mt-2 w-full border border-ink/25 bg-white/40 px-3 py-2 text-sm text-ink"
+                  className="mt-2 w-full border border-ink/25 bg-surface/40 px-3 py-2 text-sm text-ink"
                 />
                 <button
                   type="submit"

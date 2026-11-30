@@ -29,7 +29,7 @@ export function CopyLink({ url }: { url: string }) {
           id="share-link"
           readOnly
           value={url}
-          className="min-h-11 min-w-0 flex-1 border border-ink/25 bg-white/40 px-3 text-sm text-ink/75"
+          className="min-h-11 min-w-0 flex-1 border border-ink/25 bg-surface/40 px-3 text-sm text-ink/75"
           onFocus={(event) => event.currentTarget.select()}
         />
         <button

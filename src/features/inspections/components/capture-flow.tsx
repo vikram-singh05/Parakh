@@ -204,7 +204,7 @@ export function CaptureFlow() {
             <section
               key={angle}
               aria-labelledby={`${inputId}-title`}
-              className={`rounded-2xl border bg-white/75 p-4 shadow-[0_24px_50px_-50px_rgba(22,32,46,0.8)] sm:p-5 ${fieldError ? "border-madder" : "border-ink/10"}`}
+              className={`rounded-2xl border bg-surface/75 p-4 shadow-[0_24px_50px_-50px_rgba(22,32,46,0.8)] sm:p-5 ${fieldError ? "border-madder" : "border-ink/10"}`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -239,7 +239,7 @@ export function CaptureFlow() {
                     <button
                       type="button"
                       onClick={() => inputs.current[angle]?.click()}
-                      className="min-h-10 rounded-full border border-ink/20 bg-white px-4 text-2xs font-semibold transition-colors hover:border-vat/50 hover:text-vat"
+                      className="min-h-10 rounded-full border border-ink/20 bg-surface px-4 text-2xs font-semibold transition-colors hover:border-vat/50 hover:text-vat"
                     >
                       {t("retake")}
                     </button>
@@ -256,7 +256,7 @@ export function CaptureFlow() {
 
               <label
                 htmlFor={inputId}
-                className="mt-4 flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-dashed border-ink/25 bg-paper/60 px-3 text-sm font-semibold transition-colors hover:border-vat/60 hover:bg-white hover:text-vat focus-within:border-vat focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-vat"
+                className="mt-4 flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-dashed border-ink/25 bg-paper/60 px-3 text-sm font-semibold transition-colors hover:border-vat/60 hover:bg-surface hover:text-vat focus-within:border-vat focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-vat"
               >
                 {busyAngle === angle
                   ? t("preparingPhoto")

@@ -42,7 +42,7 @@ export default async function GiPage({ searchParams }: Props) {
           <span aria-hidden="true">/</span> <span aria-current="page">{t("title")}</span>
         </nav>
         <h1 className="mt-7 font-serif text-4xl tracking-tight">{t("title")}</h1>
-        <div className="mt-8 rounded-3xl border border-madder/30 bg-white/70 p-6 sm:p-8">
+        <div className="mt-8 rounded-3xl border border-madder/30 bg-surface/70 p-6 sm:p-8">
           <h2 className="font-serif text-2xl">{t("errorTitle")}</h2>
           <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-ink/70">
             {t("errorBody")}
@@ -132,14 +132,14 @@ export default async function GiPage({ searchParams }: Props) {
       </form>
 
       {records.length === 0 ? (
-        <div className="mt-8 rounded-3xl border border-ink/10 bg-white/60 p-6 sm:p-8">
+        <div className="mt-8 rounded-3xl border border-ink/10 bg-surface/60 p-6 sm:p-8">
           <h2 className="font-serif text-2xl">{t("emptyTitle")}</h2>
           <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-ink/70">
             {t("emptyBody")}
           </p>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="mt-8 rounded-3xl border border-ink/10 bg-white/60 p-6 sm:p-8">
+        <div className="mt-8 rounded-3xl border border-ink/10 bg-surface/60 p-6 sm:p-8">
           <h2 className="font-serif text-2xl">{t("noMatchTitle")}</h2>
           <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-ink/70">
             {t("noMatchBody")}

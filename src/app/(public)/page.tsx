@@ -116,8 +116,8 @@ export default async function Home() {
   return (
     <div className="relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[34rem]">
-        <div className="absolute -right-32 -top-40 size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(226,201,163,0.5),transparent_66%)]" />
-        <div className="absolute -left-40 top-16 size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(190,200,235,0.35),transparent_66%)]" />
+        <div className="absolute -right-32 -top-40 size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(226,201,163,0.5),transparent_66%)] dark:opacity-20" />
+        <div className="absolute -left-40 top-16 size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(190,200,235,0.35),transparent_66%)] dark:opacity-20" />
         <svg
           viewBox="0 0 900 600"
           className="absolute -right-24 top-24 hidden h-[28rem] w-[38rem] text-ink/[0.05] lg:block"
@@ -179,7 +179,7 @@ export default async function Home() {
             {captureOrder.map((angle, index) => (
               <li
                 key={angle}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white/80 p-5 shadow-[0_20px_45px_-45px_rgba(22,32,46,0.7)] transition duration-200 hover:-translate-y-0.5 hover:border-vat/30 hover:shadow-[0_24px_50px_-38px_rgba(22,32,46,0.5)]"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-surface/80 p-5 shadow-[0_20px_45px_-45px_rgba(22,32,46,0.7)] transition duration-200 hover:-translate-y-0.5 hover:border-vat/30 hover:shadow-[0_24px_50px_-38px_rgba(22,32,46,0.5)]"
               >
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-7 items-center justify-center rounded-full bg-paper-deep text-2xs font-semibold tabular-nums text-ink/70">
@@ -192,7 +192,7 @@ export default async function Home() {
                 </p>
                 <div
                   aria-hidden="true"
-                  className={`relative mt-5 h-12 overflow-hidden rounded-xl bg-gradient-to-br ${angleTone[angle]}`}
+                  className={`relative mt-5 h-12 overflow-hidden rounded-xl bg-gradient-to-br dark:opacity-80 ${angleTone[angle]}`}
                 >
                   <span
                     className="absolute inset-0 opacity-50"
@@ -310,7 +310,7 @@ export default async function Home() {
         </section>
 
         <section className="pb-16">
-          <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-10 text-paper sm:px-10 sm:py-12">
+          <div className="relative overflow-hidden rounded-[2rem] border border-cream/10 bg-night px-6 py-10 text-cream sm:px-10 sm:py-12">
             <Image
               src="/images/banarasi-detail.webp"
               alt=""
@@ -320,17 +320,17 @@ export default async function Home() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40"
+              className="absolute inset-0 bg-gradient-to-r from-night via-night/90 to-night/40"
             />
             <div className="relative grid gap-6 lg:grid-cols-12 lg:gap-10">
               <h2 className="font-serif text-3xl leading-tight tracking-tight lg:col-span-5">
                 {t("creditTitle")}
               </h2>
               <div className="lg:col-span-7">
-                <p className="max-w-[58ch] text-base leading-relaxed text-paper/80">
+                <p className="max-w-[58ch] text-base leading-relaxed text-cream/80">
                   {t("creditBody")}
                 </p>
-                <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-paper/60">
+                <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-cream/60">
                   {corpusNote}
                 </p>
               </div>

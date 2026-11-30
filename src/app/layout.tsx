@@ -21,6 +21,8 @@ const newsreader = Newsreader({
 const description =
   "Parakh compares photographs of Indian handicrafts with verified reference pieces. It reports what the photographs support and what they cannot.";
 
+const themeInit = `(function(){try{var key="parakh-theme";var saved=localStorage.getItem(key);var system=window.matchMedia("(prefers-color-scheme: dark)").matches;var dark=saved==="dark"||((!saved||saved==="system")&&system);var root=document.documentElement;root.classList.toggle("dark",dark);root.style.colorScheme=dark?"dark":"light";}catch(error){}})();`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_APP_URL),
   applicationName: "Parakh",
@@ -61,16 +63,24 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#16202e",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf7f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d141d" },
+  ],
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const messages = await getMessages();
 
   return (
-    <html lang="en" className={`${archivo.variable} ${newsreader.variable}`}>
+    <html
+      lang="en"
+      className={`${archivo.variable} ${newsreader.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen bg-paper text-ink antialiased">
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <NextIntlClientProvider locale="en" messages={messages}>
           {children}
         </NextIntlClientProvider>

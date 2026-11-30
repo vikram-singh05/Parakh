@@ -93,7 +93,7 @@ export function ReferenceImageUploader({ specimenId }: { specimenId: string }) {
             id="image-angle"
             name="angle"
             defaultValue="overall"
-            className="mt-2 w-full border border-ink/25 bg-white px-3 py-2.5 text-base text-ink focus:border-vat focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vat"
+            className="mt-2 w-full border border-ink/25 bg-surface px-3 py-2.5 text-base text-ink focus:border-vat focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vat"
           >
             {angles.map((angle) => (
               <option key={angle} value={angle}>
@@ -115,7 +115,7 @@ export function ReferenceImageUploader({ specimenId }: { specimenId: string }) {
           required
           minLength={10}
           maxLength={300}
-          className="mt-2 w-full border border-ink/25 bg-white px-3 py-2.5 text-base text-ink outline-none focus:border-vat focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vat"
+          className="mt-2 w-full border border-ink/25 bg-surface px-3 py-2.5 text-base text-ink outline-none focus:border-vat focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vat"
           placeholder="The reverse shows the float threads at the border"
         />
       </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { BrandMark } from "./brand-mark";
+import { ThemeToggle } from "./theme-toggle";
 
 const navLink =
   "whitespace-nowrap rounded-full px-3 py-2 text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink";
@@ -37,7 +38,8 @@ export async function PublicHeader() {
           <span className="font-serif text-2xl leading-none tracking-tight">Parakh</span>
         </Link>
 
-        <div className="order-2 md:order-3">
+        <div className="order-2 flex items-center gap-2 md:order-3">
+          <ThemeToggle />
           <Link href="/sign-in" className="btn btn-primary btn-sm rounded-full">
             {t("signIn")}
             <ArrowIcon />

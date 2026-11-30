@@ -4,6 +4,7 @@ import { getAccountOverview } from "@/features/accounts/queries";
 import { DeleteAccountForm } from "@/features/accounts/components/delete-account-form";
 import { SignOutForm } from "@/features/accounts/components/sign-out-form";
 import { BrandMark } from "@/features/site/components/brand-mark";
+import { ThemeToggle } from "@/features/site/components/theme-toggle";
 
 export const metadata: Metadata = {
   title: "Your account",
@@ -23,9 +24,12 @@ export default async function AccountPage() {
             <BrandMark className="size-7" />
             <span className="font-serif text-2xl leading-none tracking-tight">Parakh</span>
           </Link>
-          <Link href="/inspections" className="btn btn-outline btn-sm">
-            Your inspections
-          </Link>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Link href="/inspections" className="btn btn-outline btn-sm">
+              Your inspections
+            </Link>
+          </div>
         </div>
 
         <header className="mt-10 flex flex-wrap items-start justify-between gap-6">
@@ -49,7 +53,7 @@ export default async function AccountPage() {
           <dd className="text-base capitalize text-ink/80">{account.role}</dd>
         </dl>
 
-        <section className="mt-4 rounded-3xl border border-madder/25 bg-white/70 p-6 sm:p-7">
+        <section className="mt-4 rounded-3xl border border-madder/25 bg-surface/70 p-6 sm:p-7">
           <h2 className="font-serif text-2xl tracking-tight">Delete my data</h2>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink/70">
             This removes your account, your inspections and the photos stored for those inspections.

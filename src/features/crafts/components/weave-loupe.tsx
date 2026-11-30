@@ -86,7 +86,7 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
   };
 
   return (
-    <figure className="overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-[0_40px_80px_-50px_rgba(22,32,46,0.55)]">
+    <figure className="overflow-hidden rounded-3xl border border-ink/10 bg-surface shadow-[0_40px_80px_-50px_rgba(22,32,46,0.55)]">
       <div
         className="relative aspect-[4/3] touch-none overflow-hidden bg-ink/5"
         tabIndex={0}
@@ -110,10 +110,10 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
         />
 
         <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-3">
-          <p className="rounded-full bg-ink/80 px-3 py-1.5 text-2xs font-semibold text-paper backdrop-blur-sm">
+          <p className="rounded-full bg-night/80 px-3 py-1.5 text-2xs font-semibold text-cream backdrop-blur-sm">
             {t("reference")}
           </p>
-          <p className="rounded-full bg-white/90 px-3 py-1.5 text-2xs font-medium tabular-nums text-ink shadow-sm backdrop-blur-sm">
+          <p className="rounded-full bg-cream/90 px-3 py-1.5 text-2xs font-medium tabular-nums text-night shadow-sm backdrop-blur-sm">
             {zoom.toFixed(1)}×
           </p>
         </div>
@@ -127,7 +127,7 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
           </div>
         </div>
 
-        <p className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-ink/80 px-3 py-1.5 text-2xs text-paper backdrop-blur-sm">
+        <p className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-night/80 px-3 py-1.5 text-2xs text-cream backdrop-blur-sm">
           {engaged ? `${zoom.toFixed(1)}× ${t("title")}` : t("move")}
         </p>
       </div>
@@ -148,7 +148,7 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
               type="button"
               onClick={() => changeZoom(-1)}
               aria-label={t("zoomOut")}
-              className="flex size-9 items-center justify-center rounded-full text-lg leading-none text-ink/70 transition-colors hover:bg-white hover:text-ink"
+              className="flex size-9 items-center justify-center rounded-full text-lg leading-none text-ink/70 transition-colors hover:bg-surface hover:text-ink"
             >
               −
             </button>
@@ -162,7 +162,7 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
               type="button"
               onClick={() => changeZoom(1)}
               aria-label={t("zoomIn")}
-              className="flex size-9 items-center justify-center rounded-full text-lg leading-none text-ink/70 transition-colors hover:bg-white hover:text-ink"
+              className="flex size-9 items-center justify-center rounded-full text-lg leading-none text-ink/70 transition-colors hover:bg-surface hover:text-ink"
             >
               +
             </button>

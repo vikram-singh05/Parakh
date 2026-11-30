@@ -48,7 +48,7 @@ export function CraftRegister({ crafts, verifiedCounts, labels }: Props) {
 
   return (
     <div>
-      <div className="overflow-hidden rounded-3xl border border-ink/10 bg-white/75 shadow-[0_30px_70px_-60px_rgba(22,32,46,0.7)]">
+      <div className="overflow-hidden rounded-3xl border border-ink/10 bg-surface/75 shadow-[0_30px_70px_-60px_rgba(22,32,46,0.7)]">
         <div
           aria-hidden="true"
           className={`hidden border-b border-ink/10 bg-paper/60 px-5 py-3 text-2xs font-semibold uppercase tracking-[0.14em] text-ink/65 sm:grid sm:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)] sm:gap-4`}

@@ -149,7 +149,7 @@ export function LoupeCompare({
             className="pointer-events-none absolute rounded-full border-2 border-paper shadow-[0_0_0_1px_rgba(23,32,42,0.65)]"
             style={lensStyle}
           />
-          <p className="pointer-events-none absolute bottom-2 left-2 bg-ink/85 px-2 py-1 text-2xs text-paper">
+          <p className="pointer-events-none absolute bottom-2 left-2 bg-night/85 px-2 py-1 text-2xs text-cream">
             {t(`angles.${imageAngle}`)} · {engaged ? `${zoom.toFixed(1)}×` : t("focusOrMove")}
           </p>
         </div>

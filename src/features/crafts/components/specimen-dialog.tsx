@@ -36,7 +36,7 @@ export function SpecimenDialog({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="m-auto w-[calc(100%-2rem)] max-w-2xl bg-transparent p-0 text-ink backdrop:bg-ink/55"
+      className="m-auto w-[calc(100%-2rem)] max-w-2xl bg-transparent p-0 text-ink backdrop:bg-night/70"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           dialogRef.current?.close();
