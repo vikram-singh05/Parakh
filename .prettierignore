@@ -1,0 +1,13 @@
+.next
+submission
+node_modules
+coverage
+playwright-report
+test-results
+package-lock.json
+next-env.d.ts
+drizzle
+docs
+knowledge.md
+02_SKILLS_GUIDE.md
+.agents

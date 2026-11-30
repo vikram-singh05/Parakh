@@ -1,0 +1,51 @@
+{
+  "slug": "jaipur-blue-pottery",
+  "name": "Jaipur blue pottery",
+  "category": "Ceramic",
+  "summary": "A moulded, low-fired ceramic tradition associated with Jaipur, painted in cobalt blue under a clear glaze.",
+  "description": "Jaipur blue pottery is a ceramic tradition associated with Jaipur. The body is formed by moulding rather than wheel-throwing, and the decoration is painted in cobalt blue under a clear glaze. Our inspection notes look at the glaze surface, the crackle pattern, the foot ring and the painted repertoire. Body composition, lead content and firing temperature are laboratory questions; a photograph cannot settle them.",
+  "state": "Rajasthan",
+  "district": "Jaipur",
+  "verificationStatus": "unverified",
+  "distinguishingFeatures": [
+    {
+      "slug": "cobalt-blue-under-clear-glaze",
+      "name": "Cobalt blue under a clear glaze",
+      "description": "Blue painted motifs sit below a clear glaze, so the decoration looks embedded rather than applied on top.",
+      "photoGuidance": "Photograph a motif at a slight angle so the glaze reflection and the painted edge are both visible."
+    },
+    {
+      "slug": "clear-glaze-crackle",
+      "name": "Clear glaze with fine crackle",
+      "description": "The clear glaze can show a fine crackle network, although a maker can also produce crackle deliberately.",
+      "photoGuidance": "Photograph a plain glazed area with diffuse light so the crackle lines are visible without glare."
+    },
+    {
+      "slug": "unglazed-foot-ring",
+      "name": "Unglazed foot ring",
+      "description": "The base can have an unglazed foot ring where the piece rested during firing.",
+      "photoGuidance": "Photograph the base square-on, with the foot ring and any maker's mark in frame."
+    },
+    {
+      "slug": "moulded-thin-wall",
+      "name": "Moulded thin wall",
+      "description": "Moulded forms can have thin, slightly translucent walls, but thickness varies and is not decisive on its own.",
+      "photoGuidance": "Photograph the rim and a backlit wall, with the light behind the piece and the camera steady."
+    }
+  ],
+  "giRecord": {
+    "giNumber": null,
+    "registrationYear": null,
+    "applicant": null,
+    "goodsClass": null,
+    "status": null,
+    "sourceUrl": null,
+    "sourceTitle": null,
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "verificationStatus": "unverified",
+    "isPublished": false,
+    "notes": "Not checked against the GI Registry. All legal fields are null."
+  },
+  "odopRecord": null
+}

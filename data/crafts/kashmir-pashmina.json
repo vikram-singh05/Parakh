@@ -1,0 +1,51 @@
+{
+  "slug": "kashmir-pashmina",
+  "name": "Kashmir Pashmina",
+  "category": "Textile",
+  "summary": "A fine shawl tradition from the Kashmir Valley, known for twill grounds and fine needlework.",
+  "description": "Kashmir pashmina is a shawl tradition from the Kashmir Valley. The pieces that survive in collections show a fine ground weave, tapestry joins or fine sozni needlework, and a finish that depends on handwork. Our inspection notes look at visible structure, not fibre content: the diagonal grain of the ground, the reverse of a motif, the direction of stitches, and the selvedge. A photograph cannot establish the fibre, the dye chemistry, the workshop or the age.",
+  "state": "Jammu and Kashmir",
+  "district": null,
+  "verificationStatus": "unverified",
+  "distinguishingFeatures": [
+    {
+      "slug": "diamond-twill-ground",
+      "name": "Diamond twill ground",
+      "description": "The ground can show a diagonal grain on the reverse, which is a weave structure rather than a printed pattern.",
+      "photoGuidance": "Photograph the reverse in raking light, with the cloth flat and the camera square to the surface."
+    },
+    {
+      "slug": "kani-tapestry-joins",
+      "name": "Kani tapestry joins",
+      "description": "Small motif areas can be built from separate weft runs, leaving many joins on the reverse.",
+      "photoGuidance": "Photograph the reverse of one motif close enough to show the join ends without blur."
+    },
+    {
+      "slug": "sozni-stitch-direction",
+      "name": "Sozni stitch direction",
+      "description": "Fine needlework on a plain ground can show a consistent stitch direction and a slight relief at the motif edge.",
+      "photoGuidance": "Photograph a motif at a low angle so the stitch relief and direction are visible."
+    },
+    {
+      "slug": "handwoven-selvedge-and-fringe",
+      "name": "Handwoven selvedge and fringe",
+      "description": "A handwoven edge and a twisted fringe can support the construction reading, but a machine can imitate both.",
+      "photoGuidance": "Photograph the full selvedge on one side and the fringe attachment at a corner."
+    }
+  ],
+  "giRecord": {
+    "giNumber": null,
+    "registrationYear": null,
+    "applicant": null,
+    "goodsClass": null,
+    "status": null,
+    "sourceUrl": null,
+    "sourceTitle": null,
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "verificationStatus": "unverified",
+    "isPublished": false,
+    "notes": "Not checked against the GI Registry. All legal fields are null."
+  },
+  "odopRecord": null
+}

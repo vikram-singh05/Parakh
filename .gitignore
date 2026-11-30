@@ -1,0 +1,38 @@
+# dependencies
+/node_modules
+
+# Next.js output
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# tests and coverage
+/coverage
+/playwright-report/
+/test-results/
+
+# local environment
+.env*
+!.env.example
+
+# data and permissions
+/data/reference/
+/data/private/
+
+# tooling and editors
+/.vercel/
+/.freebuff/
+/.agents/
+/.idea/
+/.vscode/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+*.pem
+
+# local course and submission working files
+/knowledge.md
+/02_SKILLS_GUIDE.md
+/submission/

@@ -1,0 +1,1 @@
+ALTER TABLE "gi_record" ADD CONSTRAINT "gi_record_verified_source" CHECK ("gi_record"."verification_status" <> 'verified' or ("gi_record"."source_url" is not null and length(trim("gi_record"."source_url")) > 0));

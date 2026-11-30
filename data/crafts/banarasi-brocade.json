@@ -1,0 +1,51 @@
+{
+  "slug": "banarasi-brocade",
+  "name": "Banarasi brocade",
+  "category": "Textile",
+  "summary": "A brocade tradition associated with Varanasi, built from supplementary weft motifs on a fine ground.",
+  "description": "Banarasi brocade is a woven textile tradition associated with Varanasi. Supplementary weft creates motifs, borders and pallus on a fine silk or silk-cotton ground. Our inspection notes compare the reverse of the cloth: kadhwa work leaves no cut floats, while fekwa or cutwork leaves cut ends. We also look at motif density and the selvedge. A photograph cannot show metal content in zari, fibre composition, dye chemistry, the workshop or whether a power loom made the piece.",
+  "state": "Uttar Pradesh",
+  "district": "Varanasi",
+  "verificationStatus": "unverified",
+  "distinguishingFeatures": [
+    {
+      "slug": "kadhwa-reverse",
+      "name": "Kadhwa reverse",
+      "description": "Supplementary weft motifs can be woven without cut floats on the reverse, leaving a cleaner back than cutwork.",
+      "photoGuidance": "Photograph the reverse of a motif and the surrounding ground in even light, without folding the cloth."
+    },
+    {
+      "slug": "fekwa-cut-floats",
+      "name": "Fekwa cut floats",
+      "description": "Cutwork or fekwa can leave short cut float ends on the reverse around a motif.",
+      "photoGuidance": "Photograph the reverse at a low angle so the cut ends and their distribution are visible."
+    },
+    {
+      "slug": "dense-supplementary-weft",
+      "name": "Dense supplementary weft",
+      "description": "Motifs and borders can sit densely on a fine ground, with the extra weft adding surface texture.",
+      "photoGuidance": "Photograph a motif and a plain area together so the difference in surface height is visible."
+    },
+    {
+      "slug": "handloom-selvedge",
+      "name": "Handloom selvedge",
+      "description": "A handloom selvedge and small irregularities can support the construction reading, but a power loom can imitate them.",
+      "photoGuidance": "Photograph the selvedge along its full length, then a close view of one edge."
+    }
+  ],
+  "giRecord": {
+    "giNumber": null,
+    "registrationYear": null,
+    "applicant": null,
+    "goodsClass": null,
+    "status": null,
+    "sourceUrl": null,
+    "sourceTitle": null,
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "verificationStatus": "unverified",
+    "isPublished": false,
+    "notes": "Not checked against the GI Registry. All legal fields are null."
+  },
+  "odopRecord": null
+}

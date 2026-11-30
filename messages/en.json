@@ -1,0 +1,475 @@
+{
+  "Nav": {
+    "primary": "Primary",
+    "crafts": "Crafts",
+    "gi": "GI register",
+    "inspect": "Inspect",
+    "inspections": "Your inspections",
+    "signIn": "Sign in",
+    "footer": "Footer",
+    "privacy": "Privacy"
+  },
+  "Footer": {
+    "description": "Inspection notes for GI-registered Indian crafts. The report compares visible evidence with verified reference pieces.",
+    "limit": "A photograph cannot confirm fibre, dye, workshop, age or legal origin."
+  },
+  "Offline": {
+    "eyebrow": "Offline",
+    "title": "The craft encyclopedia is still here.",
+    "body": "This page is stored on your device. Craft and GI directory pages you have already opened can still be read offline; a page that was never visited falls back here.",
+    "crafts": "Open the craft index",
+    "gi": "Open the GI register",
+    "home": "Go to the start",
+    "tip": "Reconnect to refresh the pages. Installation and offline copies are optional; reports and curator tools are never cached for offline use."
+  },
+  "History": {
+    "breadcrumb": "Breadcrumb",
+    "crumb": "Inspections",
+    "title": "Your inspections",
+    "accountIntro": "Reports kept with your account, visible after you sign in on another device.",
+    "guestIntro": "Reports kept with this browser’s guest token. Signing in gives you a larger daily allowance and a portable history.",
+    "new": "New inspection",
+    "empty": "No inspections yet. A guest inspection is kept against a private browser token; an account keeps its reports across devices.",
+    "start": "Start an inspection",
+    "unknownCraft": "Craft not identified",
+    "status": {
+      "queued": "Waiting to compare",
+      "analysing": "Comparing photographs",
+      "complete": "Report ready",
+      "failed": "Comparison paused"
+    },
+    "bands": {
+      "consistent": { "short": "Consistent" },
+      "mixed": { "short": "Mixed" },
+      "inconsistent": { "short": "Conflicts" },
+      "inconclusive": { "short": "Inconclusive" }
+    }
+  },
+  "CraftRegister": {
+    "empty": "No crafts are in the register yet. A curator adds the craft text before any GI record or reference piece can be published.",
+    "craft": "Craft",
+    "place": "Place",
+    "giRecord": "GI record",
+    "verifiedPieces": "Verified pieces",
+    "published": "Published",
+    "notPublished": "Not published",
+    "verifiedNote": "A verified piece is counted only after its provenance, licence and checklist pass review."
+  },
+  "Crafts": {
+    "breadcrumb": "Breadcrumb",
+    "crumb": "Crafts",
+    "title": "Craft register",
+    "intro": "Each entry lists what we photograph, what the GI record says and which reference pieces have passed verification. The text is working notes until a curator reviews it.",
+    "registerNote": "The register reads the database first and falls back to the curated craft files during a build without one. GI entries on a craft page are shown only when the record has a source, a checked date and a curator's publication decision. The",
+    "giRegister": "GI register",
+    "registerNoteEnd": "reads published database records."
+  },
+  "CraftDetail": {
+    "breadcrumb": "Breadcrumb",
+    "crafts": "Crafts",
+    "place": "Place",
+    "craftText": "Craft text",
+    "reviewed": "Reviewed by a curator",
+    "workingNotes": "Working notes, not reviewed",
+    "verifiedPieces": "Verified pieces",
+    "whatWeLookAt": "What we look at",
+    "featuresIntro": "These are visible features, not a checklist for a final judgment about an object. Each one needs a specific photograph.",
+    "photograph": "Photograph:",
+    "giRecord": "GI record",
+    "published": "Published",
+    "notPublished": "Not published",
+    "registrationNumber": "Registration number",
+    "registrationYear": "Registration year",
+    "applicant": "Applicant",
+    "goodsClass": "Goods class",
+    "status": "Status",
+    "notRecorded": "Not recorded",
+    "checkedBy": "Checked {date} by {name}.",
+    "aCurator": "a curator",
+    "openSource": "Open the GI source",
+    "giUnchecked": "The GI Registry entry has not been checked for this craft. No registration number, year or applicant is shown until a curator records the official source and the date checked.",
+    "giLimit": "A GI record is a legal registration. It is not proof that a particular object was made by an authorised producer.",
+    "cannotTitle": "What the photos cannot settle",
+    "cannotBody": "Fibre, dye chemistry, metal content, workshop, age and label authenticity need laboratory work, documents or a qualified conservator. A photograph can only show visible structure.",
+    "referencesTitle": "Verified reference pieces",
+    "pieces": "{count, plural, one {# piece} other {# pieces}}",
+    "noReferences": "No verified reference pieces for {craft} yet. A piece appears here only after its source, licence, craft and photographs pass the specimen checklist."
+  },
+  "Gi": {
+    "breadcrumb": "Breadcrumb",
+    "title": "GI register",
+    "intro": "Published Geographical Indication records, with the official source and the date a curator checked it. A record is listed here only after it is published.",
+    "count": "{filtered} of {total} published {total, plural, one {record} other {records}}",
+    "search": "Search",
+    "searchPlaceholder": "Craft, goods class or applicant",
+    "state": "State",
+    "allStates": "All states",
+    "filter": "Filter",
+    "clear": "Clear",
+    "errorTitle": "The register did not answer.",
+    "errorBody": "The database query failed, so this page cannot say whether any records are published. The craft pages are still available. Try again, or check the database connection if the problem continues.",
+    "tryAgain": "Try again",
+    "emptyTitle": "No GI records are published yet.",
+    "emptyBody": "A record appears here after a curator checks an official source, records the date and publishes it. The craft pages keep their working notes and show the unpublished state.",
+    "noMatchTitle": "Nothing matches those filters.",
+    "noMatchBody": "Try a shorter search, choose another state, or clear the filters to see every published record.",
+    "clearFilters": "Clear the filters",
+    "registration": "Registration",
+    "year": "Year",
+    "applicant": "Applicant",
+    "status": "Status",
+    "notRecorded": "Not recorded",
+    "sourceCheck": "Source check",
+    "dateNotRecorded": "Date not recorded",
+    "openRecord": "Open the official record",
+    "footerNote": "This page is rendered on each request so the search stays in the URL. The database read is cached for one hour and cleared when a curator changes a craft or GI record."
+  },
+  "Loupe": {
+    "reference": "Reference photograph",
+    "title": "Banarasi brocade",
+    "groupLabel": "Interactive loupe over the Banarasi brocade photograph",
+    "move": "Move over the weave",
+    "instructions": "Move the pointer over the image, or focus it and use the arrow keys. Press plus or minus to zoom. Press 0 to reset.",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "photoBy": "photograph by {creator}",
+    "licensed": "licensed"
+  },
+  "Home": {
+    "eyebrow": "Inspection notes for Indian handicrafts",
+    "title": "Photograph the details a mill can copy.",
+    "intro": "Parakh compares the weave, border and reverse with verified reference pieces, then says what the photographs support and what they cannot. It uses “consistent with” and “could not be assessed”. It does not confirm or deny a seller's claim.",
+    "start": "Start an inspection",
+    "browse": "Browse the crafts",
+    "guestNote": "A guest can run one inspection per day. An account keeps the report across devices and raises the daily allowance.",
+    "howTitle": "Five photographs, in this order.",
+    "howBody": "Overall, macro and reverse are required; border and label are optional. The app asks for the views that separate one craft from its nearest neighbour. It does not judge the object from a single frame.",
+    "views": {
+      "overall": {
+        "title": "Overall",
+        "note": "The whole piece on a plain surface, with a scale or a coin for proportion."
+      },
+      "macro": {
+        "title": "Macro",
+        "note": "One close frame of the weave, glaze or surface grain, lit from one side."
+      },
+      "reverse": {
+        "title": "Reverse",
+        "note": "The back of the work, where float threads and finishing show."
+      },
+      "border": {
+        "title": "Border",
+        "note": "The edge or selvedge, where finishing and alignment show."
+      },
+      "label": {
+        "title": "Label",
+        "note": "The tag, potter's mark or printed label, if the object has one. Optional."
+      }
+    },
+    "registerTitle": "The register",
+    "registerBody": "The craft traditions in this build, their GI record status and the reference pieces that have passed verification.",
+    "openIndex": "Open the craft index",
+    "canTitle": "What a report can say",
+    "can": [
+      "Which visible features match the reference pieces.",
+      "Which features the photographs do not show.",
+      "Where the evidence is mixed, and which angle to add next."
+    ],
+    "cannotTitle": "What it cannot say",
+    "cannot": [
+      "Fibre content, dye chemistry, or the metal in a zari thread.",
+      "Workshop, maker, date of manufacture or age.",
+      "Whether a GI tag or a seller's claim applies to this object."
+    ],
+    "certificateNote": "A report is a record of visible features, not a certificate. For a legal claim, ask the GI authority or a qualified conservator.",
+    "creditTitle": "A reference photograph is not a specimen.",
+    "creditBody": "The Banarasi detail above is licensed for use on this page. It has not been through the specimen checklist, so it is not counted in the register. A reference piece is added only when its source, licence, craft and photographs have been checked and recorded.",
+    "corpusEmpty": "No verified reference pieces or published GI records exist in this build yet. The pages say so rather than filling the gap with sample data.",
+    "corpusCount": "{verified} verified reference pieces and {gi} published GI records are shown from the current register. The database is read first, with the curated files kept as a build fallback."
+  },
+  "Inspect": {
+    "breadcrumb": "Inspect",
+    "eyebrow": "A photographic comparison",
+    "title": "Show the views that separate one craft from its neighbour.",
+    "intro": "Take three required photographs and two optional detail views. The report compares visible features with verified reference pieces and states what the photographs cannot settle.",
+    "beforeTitle": "Before you start",
+    "before": [
+      "Use daylight, or light the object from one side.",
+      "Keep the whole object in the overall frame.",
+      "Fill the macro frame with one surface detail.",
+      "Do not edit the photograph or add a filter."
+    ],
+    "guestNote": "A guest can run one inspection per day. An account can keep a history and run up to ten a day.",
+    "canTitle": "What the comparison can show",
+    "can": [
+      "Which visible features agree with the nearest verified reference pieces.",
+      "Which features the photographs do not show.",
+      "Where the evidence is mixed and which view to add next."
+    ],
+    "cannotTitle": "What it cannot show",
+    "cannot": [
+      "Fibre content, dye chemistry or metal content.",
+      "Workshop, maker, age or legal origin.",
+      "Whether a GI tag or a seller's claim applies to this object."
+    ],
+    "certificateNote": "A report is a record of visible features, not a certificate or a valuation."
+  },
+  "Capture": {
+    "progressTitle": "Photographs in this inspection",
+    "progressReady": "{ready} of {total} angles ready. Ready to compare.",
+    "progressMissing": "{ready} of {total} angles ready. Still needed: {missing}.",
+    "progressLabel": "Inspection photographs ready",
+    "required": "Required",
+    "optional": "Optional",
+    "ready": "Ready",
+    "preparing": "Preparing",
+    "notAdded": "Not added",
+    "retake": "Retake",
+    "remove": "Remove",
+    "openCamera": "Open camera",
+    "takeAnother": "Take another photograph",
+    "preparingPhoto": "Preparing photograph…",
+    "previewAlt": "{angle} preview",
+    "privateNote": "The photographs are stored privately. A guest can run one inspection per day; signing in raises the daily allowance.",
+    "submit": "Compare with references",
+    "submitting": "Starting comparison…",
+    "genericError": "The inspection could not start. Try again.",
+    "identifierError": "The inspection did not return an identifier. Try again.",
+    "connectionError": "The connection dropped before the photographs were sent. Try again.",
+    "angles": {
+      "overall": "Overall",
+      "macro": "Macro",
+      "reverse": "Reverse",
+      "border": "Border",
+      "label": "Label"
+    },
+    "guidance": {
+      "overall": "The whole piece on a plain surface, with a coin or a rule for proportion.",
+      "macro": "One close frame of the weave, glaze or surface grain, lit from the side.",
+      "reverse": "The back of the work, where float threads and finishing show.",
+      "border": "The edge, selvedge, rim or join, photographed along its length.",
+      "label": "Any label, stamp, mark or tag that came with the object."
+    }
+  },
+  "Report": {
+    "titleFallback": "A photographic comparison",
+    "intro": "This report compares the visible features in your photographs with verified reference pieces. It does not confirm or deny a seller's claim, and it does not issue a certificate.",
+    "sharedView": "Shared view. This report is read-only; the share link does not allow editing or deletion.",
+    "curatorView": "Curator view. This report is read-only here; answer the review from the review queue.",
+    "curatorCopy": "Curator review",
+    "curatorBody": "Read the evidence and limits, then respond in /console/reviews. The note is not a certificate and does not change the calculated band.",
+    "finished": "finished {date}",
+    "printLink": "Print or save as PDF",
+    "printTitle": "inspection report",
+    "printHint": "Use your browser's Print dialog and choose Save as PDF. The limits below stay on the printed copy.",
+    "printButton": "Print or save as PDF",
+    "printFooter": "This printout is a record of visible features, not a certificate, valuation or legal opinion.",
+    "backToReport": "Back to the report",
+    "reading": "The reading",
+    "status": {
+      "queued": "Waiting to compare",
+      "analysing": "Comparing photographs",
+      "complete": "Report ready",
+      "failed": "Comparison paused"
+    },
+    "bands": {
+      "consistent": {
+        "label": "Consistent with the nearest references",
+        "short": "Consistent",
+        "description": "The visible features and the nearest reference pieces mostly agree. This is a comparison of photographs, not a certificate."
+      },
+      "mixed": {
+        "label": "Mixed signals",
+        "short": "Mixed",
+        "description": "Some visible features agree with the nearest references and some do not. The report lists the questions to check next."
+      },
+      "inconsistent": {
+        "label": "Conflicts with the nearest references",
+        "short": "Conflicts",
+        "description": "The visible features conflict with the nearest reference pieces. Ask the seller for the registration details and an explanation before relying on a claim."
+      },
+      "inconclusive": {
+        "label": "Not enough visible evidence",
+        "short": "Inconclusive",
+        "description": "The photographs do not support a firm comparison. The missing views and the next steps are listed below."
+      }
+    },
+    "confidence": {
+      "high": "High confidence in this reading",
+      "medium": "Medium confidence in this reading",
+      "low": "Low confidence in this reading"
+    },
+    "confidenceShort": {
+      "high": "High confidence",
+      "medium": "Medium confidence",
+      "low": "Low confidence"
+    },
+    "verdicts": {
+      "supports": "Visible feature agrees",
+      "neutral": "No clear signal",
+      "concern": "Visible feature conflicts",
+      "not_assessable": "Not visible"
+    },
+    "confidenceLabel": "Confidence",
+    "whyBand": "Why this band",
+    "notRecorded": "Not recorded",
+    "comparedWith": "Compared with the nearest verified references for {craft}. The craft name is a working comparison, not a certificate of origin.",
+    "noCraft": "No single craft passed the margin rule, so no craft name is asserted. The nearest reference views are shown below without a craft conclusion.",
+    "failedOwner": "The photographs were saved, but the comparison did not finish. You can try again; the existing images are reused.",
+    "failedVisitor": "The photographs were saved, but the comparison did not finish. The owner can try again.",
+    "preparing": "The report is still being prepared. The photographs are saved and the visible features will appear as they are read.",
+    "features": "Visible features",
+    "featuresIntro": "Each line is a visible check from the checklist for the nearest craft. The model supplies an observation; the band is calculated separately from the similarity and these indicators.",
+    "noFeatures": "No feature observations were recorded for this comparison. That can happen when the photographs could not be read, or when no craft checklist was available. Treat the report as incomplete rather than as a negative result.",
+    "recorded": "{count} recorded",
+    "photos": "Your photographs",
+    "stored": "{count} stored",
+    "photoAlt": "Your {angle} photograph",
+    "compare": "Compare the detail",
+    "noReference": "No verified reference view was close enough to pair with your photograph. Add the macro and reverse views and run the comparison again.",
+    "references": "Nearest verified references",
+    "referencesMeta": "Cosine similarity, highest first",
+    "referencesIntro": "A similarity near 1 means the reference image is close in the embedding space. It is a retrieval aid, not a probability that the object is what the reference is.",
+    "noReferences": "No verified reference image was close enough to show. The comparison cannot identify a craft from this set of photographs.",
+    "nearest": "Nearest {index} · similarity {similarity}",
+    "referenceView": "{craft} · {angle} view",
+    "nextSteps": "What to check next",
+    "limits": "What this report cannot say",
+    "limitsNote": "An inconclusive band is not a negative result, and a consistent band is not a clearance. When the photographs are thin, the report says so instead of guessing.",
+    "method": "How this comparison was made",
+    "threshold": "Threshold version",
+    "embedding": "Embedding model",
+    "observation": "Observation model",
+    "notRun": "Not run",
+    "methodNote": "The model reads visible features against the checklist. It does not choose the band. The band is calculated from the similarity margin and the indicator weights in the versioned threshold file.",
+    "readOnly": "A read-only copy",
+    "readOnlyBody": "The owner can turn sharing off or delete this inspection. This view cannot change it.",
+    "breadcrumb": "Breadcrumb",
+    "inspectionsCrumb": "Inspections",
+    "reportCrumb": "Report",
+    "angles": {
+      "overall": "Overall",
+      "macro": "Macro",
+      "reverse": "Reverse",
+      "border": "Border",
+      "label": "Label"
+    },
+    "addPhoto": "Add the photograph described in the feature note if the view matters.",
+    "bandReasons": {
+      "consistent": "The visible features and the similarity margin point the same way.",
+      "mixed": "Some visible features agree with the nearest references and some conflict.",
+      "inconsistent": "The visible features conflict with the nearest reference pieces.",
+      "inconclusive": "The supplied views and reference matches are too thin for a firm band."
+    },
+    "confidenceReasons": {
+      "high": "The views are complete and the nearest references are close.",
+      "medium": "The views are usable, but at least one feature was hard to read.",
+      "low": "The views are incomplete or the nearest references are distant."
+    },
+    "loupeHelp": "Use arrow keys to move the loupe, plus and minus to zoom, G for the grid, and 0 to reset.",
+    "focusOrMove": "Focus or move over",
+    "loupeIntro": "Your {angle} view beside the nearest verified reference view. The circular lens and the two panels move together.",
+    "yourPhoto": "Your photograph · {angle}",
+    "referenceAlt": "{title}, {angle} reference view",
+    "referenceLabel": "Reference · {angle}",
+    "similarity": "similarity {similarity}.",
+    "lensNote": "The magnifier is a viewing aid; it does not add detail beyond the stored pixels. Reference:",
+    "keyboardHelp": "Keyboard: focus either image, use the arrow keys to move, plus or minus to zoom, G for the grid and 0 to reset.",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "grid": "Grid",
+    "reset": "Reset",
+    "review": {
+      "title": "Expert review",
+      "request": "Ask a curator to review this report",
+      "requestBody": "A curator can read the report and leave a short note. This does not turn the report into a certificate.",
+      "requested": "Review requested. A curator will respond when one is available.",
+      "afterComplete": "A curator review can be requested once the comparison is complete.",
+      "pending": "Waiting for a curator.",
+      "answered": "Curator note",
+      "respondedBy": "Reviewed by {name}",
+      "unknownCurator": "a curator",
+      "signIn": "Sign in to request an expert review. Guest reports cannot be assigned to a curator.",
+      "note": "Curator note",
+      "noteHint": "Explain what you checked and what the buyer should ask next. Do not certify an object.",
+      "submit": "Send review note",
+      "empty": "No review has been requested for this report.",
+      "queue": "Expert reviews",
+      "queueEmpty": "No review requests are waiting.",
+      "queueIntro": "Buyers can ask for a curator's note on a report. Read the report, then leave a short observation. This is not a certificate.",
+      "requestedBy": "Requested by {name}",
+      "openReport": "Open report"
+    },
+    "actions": {
+      "title": "Keep or remove this report",
+      "intro": "Sharing is off by default. A share link lets another person read the report and its photographs without signing in. They cannot edit or delete it.",
+      "shareTitle": "Share link",
+      "on": "Sharing is on.",
+      "off": "Sharing is off.",
+      "turnOff": "Turn off sharing",
+      "create": "Create a share link",
+      "offNote": "No one else can open this report while sharing is off. Creating a link does not make the report public or searchable.",
+      "shareLabel": "Share link",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copiedNote": "The share link is on the clipboard.",
+      "note": "Anyone with this link can read the report and its photographs. They cannot edit or delete it.",
+      "deleteTitle": "Delete",
+      "deleteBody": "This removes the row, the feature observations, the matches and the stored photographs. The action cannot be undone.",
+      "deleteConfirm": "Delete this inspection and its photographs? This cannot be undone.",
+      "deleteButton": "Delete this inspection"
+    },
+    "analysis": {
+      "alreadyRunning": "The comparison is already running. This page will update when it finishes.",
+      "failed": "The comparison did not finish. Try again.",
+      "connection": "The connection dropped before the comparison finished. Try again.",
+      "running": "Comparing the visible features with the nearest reference views. This can take a few seconds.",
+      "notStarted": "The comparison has not started yet.",
+      "retry": "Try the comparison again",
+      "start": "Start the comparison"
+    },
+    "gi": {
+      "title": "GI record",
+      "noCraft": "No craft record is attached to this report, so there is no GI field to show.",
+      "notPublished": "Not published",
+      "notPublishedBody": "No published GI record is attached to this craft. The report does not treat an unpublished field as evidence.",
+      "legalLimit": "A GI registration is a legal record about a registered good. It is not proof that this particular object was made by an authorised producer.",
+      "published": "Published source",
+      "registrationNumber": "Registration number",
+      "registrationYear": "Registration year",
+      "applicant": "Applicant",
+      "goodsClass": "Goods class",
+      "status": "Status",
+      "notRecorded": "Not recorded",
+      "checked": "Checked {date}.",
+      "openSource": "Open the official source"
+    },
+    "limitsList": [
+      "A photograph cannot establish fibre content, dye chemistry, metal content, workshop of origin, maker, age or legal origin.",
+      "A GI registration is a legal record about a registered good. It is not proof that this particular object was made by an authorised producer.",
+      "The comparison only speaks about the visible features that the supplied photographs show. It is not a certificate or a valuation."
+    ],
+    "nextStepsList": {
+      "consistent": [
+        "Ask the seller for the GI tag and compare its registration details with the published record.",
+        "Look at the reverse, border and surface in daylight before you decide.",
+        "If the purchase is significant, ask a qualified conservator or the GI authority to examine the object."
+      ],
+      "mixed": [
+        "Add a macro of the border and a clear reverse photograph before comparing again.",
+        "Ask for the GI tag and the seller's written description of the materials.",
+        "Treat the report as a set of questions to check, not as a clearance."
+      ],
+      "inconsistent": [
+        "Ask the seller to explain the feature that conflicts with the reference pieces.",
+        "Ask for the GI tag and an official source for any GI claim.",
+        "If the object is already yours, ask a qualified conservator to examine it before relying on the claim."
+      ],
+      "inconclusive": [
+        "Take the missing angle in daylight and run the inspection again.",
+        "Add a photograph of the reverse, border or mark if you can.",
+        "If the craft cannot be separated from its neighbour, ask a curator which view would distinguish them."
+      ]
+    }
+  }
+}

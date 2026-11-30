@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/parakh
+      DATABASE_URL_UNPOOLED: postgresql://ci:ci@127.0.0.1:5432/parakh
+      BETTER_AUTH_SECRET: ci-only-placeholder-secret-0123456789
+      BETTER_AUTH_URL: http://localhost:3000
+      GEMINI_API_KEY: ci-placeholder
+      VISION_MODEL: gemini-3.8-flash
+      VISION_PROVIDER: fixture
+      EMBEDDING_MODEL: gemini-embedding-2
+      EMBEDDING_DIMENSIONS: "512"
+      EMBEDDING_PROVIDER: fixture
+      BLOB_READ_WRITE_TOKEN: ci-placeholder
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run verify-data
+      - run: npm run build

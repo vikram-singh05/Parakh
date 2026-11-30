@@ -1,0 +1,51 @@
+{
+  "slug": "channapatna-toys",
+  "name": "Channapatna toys",
+  "category": "Wooden toy",
+  "summary": "A lathe-turned wooden toy tradition from Channapatna, finished with lacquer and bright colour blocks.",
+  "description": "Channapatna toys are turned on a lathe and finished with lacquer, often in bright colour blocks. The forms are rounded, with joined axles, rings and small moving parts. Our inspection notes look for concentric tool marks, the finish at a joint, and the consistency of the turned profile. A photograph cannot identify the wood species, the lacquer composition, the dye source or the workshop.",
+  "state": "Karnataka",
+  "district": "Ramanagara",
+  "verificationStatus": "unverified",
+  "distinguishingFeatures": [
+    {
+      "slug": "concentric-lathe-marks",
+      "name": "Concentric lathe marks",
+      "description": "Turning can leave fine concentric marks around the axis of a round form.",
+      "photoGuidance": "Photograph a curved surface with raking light so the tool marks follow the form."
+    },
+    {
+      "slug": "lacquer-finish",
+      "name": "Lacquer finish",
+      "description": "The surface can show a lacquer build with a soft sheen, colour variation and wear at the edges.",
+      "photoGuidance": "Photograph a colour boundary and an edge in diffuse light, avoiding a direct flash."
+    },
+    {
+      "slug": "joined-axles-and-rings",
+      "name": "Joined axles and rings",
+      "description": "Moving parts are assembled from turned pieces, so the joints and axle ends are part of the construction reading.",
+      "photoGuidance": "Photograph the joint and the end of the axle from two angles, with the toy at rest."
+    },
+    {
+      "slug": "saturated-colour-blocks",
+      "name": "Saturated colour blocks",
+      "description": "Bright colour blocks are common, but colour alone is easy to imitate and is only a supporting signal.",
+      "photoGuidance": "Photograph the whole toy on a neutral background, then one colour boundary close up."
+    }
+  ],
+  "giRecord": {
+    "giNumber": null,
+    "registrationYear": null,
+    "applicant": null,
+    "goodsClass": null,
+    "status": null,
+    "sourceUrl": null,
+    "sourceTitle": null,
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "verificationStatus": "unverified",
+    "isPublished": false,
+    "notes": "Not checked against the GI Registry. All legal fields are null."
+  },
+  "odopRecord": null
+}
