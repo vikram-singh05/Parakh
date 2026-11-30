@@ -4,17 +4,33 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { signInAction } from "../actions";
 import { initialAuthFormState } from "../schema";
+import { labelClass, PasswordField } from "./form-fields";
 
-const inputClass =
-  "mt-2 w-full border border-ink/25 bg-white px-3 py-2.5 text-base text-ink outline-none focus:border-vat focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vat";
+function ArrowIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 8h9" />
+      <path d="m8.5 4.5 3.5 3.5-3.5 3.5" />
+    </svg>
+  );
+}
 
 export function SignInForm() {
   const [state, formAction, pending] = useActionState(signInAction, initialAuthFormState);
 
   return (
-    <form action={formAction} noValidate className="mt-8 space-y-5">
+    <form action={formAction} noValidate className="space-y-5">
       <div>
-        <label htmlFor="email" className="block text-sm font-semibold">
+        <label htmlFor="email" className={labelClass}>
           Email
         </label>
         <input
@@ -25,40 +41,26 @@ export function SignInForm() {
           required
           aria-invalid={Boolean(state.fieldErrors.email)}
           aria-describedby={state.fieldErrors.email ? "email-error" : undefined}
-          className={inputClass}
+          className="field mt-2"
         />
         {state.fieldErrors.email ? (
-          <p id="email-error" className="mt-1.5 text-sm text-madder">
+          <p id="email-error" className="mt-2 text-sm text-madder">
             {state.fieldErrors.email}
           </p>
         ) : null}
       </div>
 
-      <div>
-        <label htmlFor="password" className="block text-sm font-semibold">
-          Password
-        </label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          aria-invalid={Boolean(state.fieldErrors.password)}
-          aria-describedby={state.fieldErrors.password ? "password-error" : undefined}
-          className={inputClass}
-        />
-        {state.fieldErrors.password ? (
-          <p id="password-error" className="mt-1.5 text-sm text-madder">
-            {state.fieldErrors.password}
-          </p>
-        ) : null}
-      </div>
+      <PasswordField
+        id="password"
+        name="password"
+        autoComplete="current-password"
+        error={state.fieldErrors.password}
+      />
 
       {state.error ? (
         <p
           role="alert"
-          className="border-l-2 border-madder pl-3 text-sm leading-relaxed text-madder"
+          className="rounded-xl border border-madder/30 bg-madder/5 px-4 py-3 text-sm leading-relaxed text-madder"
         >
           {state.error}
         </p>
@@ -67,20 +69,20 @@ export function SignInForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full bg-vat px-4 py-3 text-sm font-semibold text-paper transition-colors hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vat disabled:cursor-wait disabled:opacity-70"
+        className="btn btn-primary w-full disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? "Signing in..." : "Sign in"}
+        {pending ? null : <ArrowIcon />}
       </button>
 
-      <p className="text-sm text-ink/70">
+      <p className="border-t border-ink/10 pt-5 text-center text-sm text-ink/65">
         New here?{" "}
         <Link
-          className="underline decoration-ink/30 underline-offset-2 hover:text-vat"
+          className="font-medium text-ink underline decoration-ink/25 underline-offset-4 hover:text-vat"
           href="/sign-up"
         >
           Create an account
         </Link>
-        .
       </p>
     </form>
   );

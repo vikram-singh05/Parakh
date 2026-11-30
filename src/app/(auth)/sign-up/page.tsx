@@ -8,14 +8,20 @@ export const metadata: Metadata = {
 export default function SignUpPage() {
   return (
     <>
-      <h1 className="mt-14 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
+      <p className="eyebrow w-fit">
+        <span aria-hidden="true" className="size-2 rounded-full bg-verdigris" />
+        New account
+      </p>
+      <h1 className="mt-5 font-serif text-4xl leading-[1.05] tracking-tight sm:text-[2.75rem]">
         Create an account
       </h1>
-      <p className="mt-4 max-w-sm text-base leading-relaxed text-ink/70">
+      <p className="mt-3 max-w-sm text-base leading-relaxed text-ink/70">
         An account is needed for an inspection, so your photos stay private and you can delete them
         later.
       </p>
-      <SignUpForm />
+      <div className="card-surface mt-7 p-6 sm:p-7">
+        <SignUpForm />
+      </div>
     </>
   );
 }

@@ -19,9 +19,8 @@ type Props = {
   searchParams: Promise<{ q?: string | string[]; state?: string | string[] }>;
 };
 
-const labelClass = "block text-sm font-semibold";
-const fieldClass =
-  "mt-1 min-h-11 w-full border border-ink/30 bg-paper px-3 py-2 text-sm text-ink placeholder:text-ink/65";
+const labelClass = "block text-2xs font-semibold uppercase tracking-[0.16em] text-ink/65";
+const fieldClass = "field mt-2 min-h-11 text-sm";
 
 export default async function GiPage({ searchParams }: Props) {
   const t = await getTranslations("Gi");
@@ -36,22 +35,19 @@ export default async function GiPage({ searchParams }: Props) {
 
     return (
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
-        <nav aria-label={t("breadcrumb")} className="text-sm text-ink/65">
-          <Link href="/" className="underline decoration-ink/25 underline-offset-4 hover:text-vat">
+        <nav aria-label={t("breadcrumb")} className="text-sm text-ink/70">
+          <Link href="/" className="link-underline">
             Parakh
           </Link>{" "}
           <span aria-hidden="true">/</span> <span aria-current="page">{t("title")}</span>
         </nav>
-        <h1 className="mt-7 font-serif text-3xl tracking-tight sm:text-4xl">{t("title")}</h1>
-        <div className="mt-8 border-y border-madder/40 py-8">
+        <h1 className="mt-7 font-serif text-4xl tracking-tight">{t("title")}</h1>
+        <div className="mt-8 rounded-3xl border border-madder/30 bg-white/70 p-6 sm:p-8">
           <h2 className="font-serif text-2xl">{t("errorTitle")}</h2>
           <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-ink/70">
             {t("errorBody")}
           </p>
-          <Link
-            href="/gi"
-            className="mt-5 inline-block bg-vat px-5 py-3 text-sm font-semibold text-paper hover:bg-ink"
-          >
+          <Link href="/gi" className="btn btn-primary btn-sm mt-5">
             {t("tryAgain")}
           </Link>
         </div>
@@ -66,8 +62,8 @@ export default async function GiPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
-      <nav aria-label={t("breadcrumb")} className="text-sm text-ink/65">
-        <Link href="/" className="underline decoration-ink/25 underline-offset-4 hover:text-vat">
+      <nav aria-label={t("breadcrumb")} className="text-sm text-ink/70">
+        <Link href="/" className="link-underline">
           Parakh
         </Link>{" "}
         <span aria-hidden="true">/</span> <span aria-current="page">{t("title")}</span>
@@ -75,7 +71,11 @@ export default async function GiPage({ searchParams }: Props) {
 
       <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
-          <h1 className="max-w-[16ch] font-serif text-3xl tracking-tight sm:text-4xl">
+          <p className="eyebrow">
+            <span aria-hidden="true" className="size-2 rounded-full bg-vat" />
+            {t("breadcrumb")}
+          </p>
+          <h1 className="mt-4 max-w-[16ch] font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl">
             {t("title")}
           </h1>
           <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-ink/70">{t("intro")}</p>
@@ -88,7 +88,7 @@ export default async function GiPage({ searchParams }: Props) {
       <form
         method="get"
         action="/gi"
-        className="mt-8 grid gap-4 border-y border-ink/20 py-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] sm:items-end"
+        className="card-surface mt-8 grid gap-4 p-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] sm:items-end"
       >
         <div>
           <label htmlFor="gi-q" className={labelClass}>
@@ -117,10 +117,7 @@ export default async function GiPage({ searchParams }: Props) {
           </select>
         </div>
         <div className="flex items-center gap-3">
-          <button
-            type="submit"
-            className="min-h-11 bg-vat px-5 text-sm font-semibold text-paper hover:bg-ink"
-          >
+          <button type="submit" className="btn btn-primary btn-sm min-h-11 px-5">
             {t("filter")}
           </button>
           {hasFilters ? (
@@ -135,14 +132,14 @@ export default async function GiPage({ searchParams }: Props) {
       </form>
 
       {records.length === 0 ? (
-        <div className="mt-8 border-b border-ink/15 py-8">
+        <div className="mt-8 rounded-3xl border border-ink/10 bg-white/60 p-6 sm:p-8">
           <h2 className="font-serif text-2xl">{t("emptyTitle")}</h2>
           <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-ink/70">
             {t("emptyBody")}
           </p>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="mt-8 border-b border-ink/15 py-8">
+        <div className="mt-8 rounded-3xl border border-ink/10 bg-white/60 p-6 sm:p-8">
           <h2 className="font-serif text-2xl">{t("noMatchTitle")}</h2>
           <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-ink/70">
             {t("noMatchBody")}
@@ -155,16 +152,16 @@ export default async function GiPage({ searchParams }: Props) {
           </Link>
         </div>
       ) : (
-        <ul className="mt-6 border-b border-ink/15">
+        <ul className="card-surface mt-6 divide-y divide-ink/8 overflow-hidden">
           {filtered.map((record) => (
             <li
               key={record.id}
-              className="grid gap-4 border-t border-ink/15 py-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-8"
+              className="grid gap-4 px-5 py-5 transition-colors hover:bg-paper/60 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-8"
             >
               <div>
                 <Link
                   href={`/crafts/${record.craftSlug}`}
-                  className="font-serif text-2xl underline decoration-ink/20 underline-offset-4 hover:text-vat"
+                  className="font-serif text-2xl hover:text-vat"
                 >
                   {record.craftName}
                 </Link>

@@ -11,6 +11,8 @@
   },
   "Footer": {
     "description": "Inspection notes for GI-registered Indian crafts. The report compares visible evidence with verified reference pieces.",
+    "explore": "Explore",
+    "limits": "Limits",
     "limit": "A photograph cannot confirm fibre, dye, workshop, age or legal origin."
   },
   "Offline": {
@@ -137,7 +139,7 @@
   },
   "Home": {
     "eyebrow": "Inspection notes for Indian handicrafts",
-    "title": "Photograph the details a mill can copy.",
+    "title": "Photograph the <em>details</em> a mill can copy.",
     "intro": "Parakh compares the weave, border and reverse with verified reference pieces, then says what the photographs support and what they cannot. It uses “consistent with” and “could not be assessed”. It does not confirm or deny a seller's claim.",
     "start": "Start an inspection",
     "browse": "Browse the crafts",

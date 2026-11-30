@@ -21,18 +21,24 @@ export default async function CraftsPage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
-      <nav aria-label={t("breadcrumb")} className="text-sm text-ink/65">
-        <Link href="/" className="underline decoration-ink/25 underline-offset-4 hover:text-vat">
+    <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
+      <nav aria-label={t("breadcrumb")} className="text-sm text-ink/70">
+        <Link href="/" className="link-underline">
           Parakh
         </Link>{" "}
         <span aria-hidden="true">/</span> <span aria-current="page">{t("crumb")}</span>
       </nav>
 
-      <h1 className="mt-7 max-w-[16ch] font-serif text-3xl tracking-tight sm:text-4xl">
-        {t("title")}
-      </h1>
-      <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-ink/70">{t("intro")}</p>
+      <header className="mt-7 max-w-3xl">
+        <p className="eyebrow">
+          <span aria-hidden="true" className="size-2 rounded-full bg-vat" />
+          {t("crumb")}
+        </p>
+        <h1 className="mt-5 max-w-[16ch] font-serif text-4xl leading-[1.03] tracking-tight sm:text-5xl">
+          {t("title")}
+        </h1>
+        <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-ink/70">{t("intro")}</p>
+      </header>
 
       <div className="mt-9">
         <CraftRegister
@@ -51,9 +57,9 @@ export default async function CraftsPage() {
         />
       </div>
 
-      <p className="mt-8 max-w-[62ch] text-sm leading-relaxed text-ink/65">
+      <p className="mt-8 max-w-[62ch] text-sm leading-relaxed text-ink/70">
         {t("registerNote")}{" "}
-        <Link href="/gi" className="underline decoration-ink/25 underline-offset-4 hover:text-vat">
+        <Link href="/gi" className="link-underline">
           {t("giRegister")}
         </Link>{" "}
         {t("registerNoteEnd")}

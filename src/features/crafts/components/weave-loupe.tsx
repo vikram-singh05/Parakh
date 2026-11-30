@@ -75,23 +75,18 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
   }
 
   const lensStyle: CSSProperties = {
-    width: 132,
-    height: 132,
+    width: 142,
+    height: 142,
     left: `${point.x}%`,
     top: `${point.y}%`,
     transform: "translate(-50%, -50%)",
-    backgroundImage: engaged ? `url("${photograph.loupeSrc}")` : undefined,
+    backgroundImage: `url("${photograph.loupeSrc}")`,
     backgroundSize: `${zoom * 100}% auto`,
     backgroundPosition: `${point.x}% ${point.y}%`,
   };
 
   return (
-    <figure className="border border-ink/20 bg-white/30">
-      <div className="flex items-baseline justify-between gap-4 border-b border-ink/15 px-3 py-2">
-        <p className="text-2xs font-semibold text-ink">{t("reference")}</p>
-        <p className="text-2xs text-ink/65">{t("title")}</p>
-      </div>
-
+    <figure className="overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-[0_40px_80px_-50px_rgba(22,32,46,0.55)]">
       <div
         className="relative aspect-[4/3] touch-none overflow-hidden bg-ink/5"
         tabIndex={0}
@@ -109,58 +104,78 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
           alt={photograph.alt}
           width={photograph.width}
           height={photograph.height}
-          sizes="(min-width: 1024px) 38vw, 100vw"
+          sizes="(min-width: 1024px) 44vw, 100vw"
           quality={70}
           className="h-full w-full object-cover"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute rounded-full border-2 border-paper shadow-[0_0_0_1px_rgba(23,32,42,0.55)]"
-          style={lensStyle}
-        />
-        <p className="pointer-events-none absolute bottom-3 left-3 bg-ink/85 px-2 py-1 text-2xs text-paper">
-          {engaged ? `${zoom.toFixed(1)}×` : t("move")}
-        </p>
-      </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/15 px-3 py-2">
-        <p id="loupe-instructions" className="max-w-xs text-2xs leading-relaxed text-ink/65">
-          {t("instructions")}
-        </p>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => changeZoom(-1)}
-            aria-label={t("zoomOut")}
-            className="flex size-11 items-center justify-center border border-ink/25 text-xl leading-none hover:border-vat hover:text-vat"
-          >
-            −
-          </button>
-          <output
-            aria-live="polite"
-            className="min-w-12 text-center text-2xs tabular-nums text-ink/70"
-          >
+        <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-3">
+          <p className="rounded-full bg-ink/80 px-3 py-1.5 text-2xs font-semibold text-paper backdrop-blur-sm">
+            {t("reference")}
+          </p>
+          <p className="rounded-full bg-white/90 px-3 py-1.5 text-2xs font-medium tabular-nums text-ink shadow-sm backdrop-blur-sm">
             {zoom.toFixed(1)}×
-          </output>
-          <button
-            type="button"
-            onClick={() => changeZoom(1)}
-            aria-label={t("zoomIn")}
-            className="flex size-11 items-center justify-center border border-ink/25 text-xl leading-none hover:border-vat hover:text-vat"
-          >
-            +
-          </button>
+          </p>
         </div>
+
+        <div aria-hidden="true" className="pointer-events-none absolute" style={lensStyle}>
+          <div className="size-full rounded-[1.1rem] border-2 border-white/95 shadow-[0_0_0_1px_rgba(22,32,46,0.5),0_16px_40px_-12px_rgba(0,0,0,0.55)]">
+            <span className="absolute -left-px -top-px size-3 rounded-tl-[1.1rem] border-l-2 border-t-2 border-white" />
+            <span className="absolute -right-px -top-px size-3 rounded-tr-[1.1rem] border-r-2 border-t-2 border-white" />
+            <span className="absolute -bottom-px -left-px size-3 rounded-bl-[1.1rem] border-b-2 border-l-2 border-white" />
+            <span className="absolute -bottom-px -right-px size-3 rounded-br-[1.1rem] border-b-2 border-r-2 border-white" />
+          </div>
+        </div>
+
+        <p className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-ink/80 px-3 py-1.5 text-2xs text-paper backdrop-blur-sm">
+          {engaged ? `${zoom.toFixed(1)}× ${t("title")}` : t("move")}
+        </p>
       </div>
 
-      <figcaption className="space-y-1.5 border-t border-ink/15 px-3 py-3 text-2xs leading-relaxed text-ink/65">
-        <p>{photograph.detail}</p>
-        <p>
+      <figcaption className="px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-ink">{photograph.title}</p>
+            <p
+              id="loupe-instructions"
+              className="mt-1 max-w-xs text-2xs leading-relaxed text-ink/65"
+            >
+              {t("instructions")}
+            </p>
+          </div>
+          <div className="flex items-center gap-1 rounded-full border border-ink/10 bg-paper/70 p-1">
+            <button
+              type="button"
+              onClick={() => changeZoom(-1)}
+              aria-label={t("zoomOut")}
+              className="flex size-9 items-center justify-center rounded-full text-lg leading-none text-ink/70 transition-colors hover:bg-white hover:text-ink"
+            >
+              −
+            </button>
+            <output
+              aria-live="polite"
+              className="min-w-10 text-center text-2xs tabular-nums text-ink/70"
+            >
+              {zoom.toFixed(1)}×
+            </output>
+            <button
+              type="button"
+              onClick={() => changeZoom(1)}
+              aria-label={t("zoomIn")}
+              className="flex size-9 items-center justify-center rounded-full text-lg leading-none text-ink/70 transition-colors hover:bg-white hover:text-ink"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <p className="mt-4 border-t border-ink/10 pt-3 text-2xs leading-relaxed text-ink/65">
+          {photograph.detail}{" "}
           <a
             href={photograph.sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="underline decoration-ink/30 underline-offset-2 hover:text-vat"
+            className="link-underline"
           >
             {photograph.sourceLabel}
           </a>
@@ -169,7 +184,7 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
             href={photograph.licenceUrl}
             target="_blank"
             rel="license noreferrer"
-            className="underline decoration-ink/30 underline-offset-2 hover:text-vat"
+            className="link-underline"
           >
             {photograph.licence}
           </a>

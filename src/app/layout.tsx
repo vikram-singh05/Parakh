@@ -15,6 +15,7 @@ const newsreader = Newsreader({
   subsets: ["latin"],
   variable: "--font-newsreader",
   display: "swap",
+  style: ["normal", "italic"],
 });
 
 const description =
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#2b4a6b",
+  themeColor: "#16202e",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

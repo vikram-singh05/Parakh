@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/features/site/components/brand-mark";
 import { requireRole } from "@/server/auth/require-role";
 
 export const dynamic = "force-dynamic";
@@ -27,8 +28,9 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
             <Link
               href="/console"
-              className="font-serif text-2xl tracking-tight hover:text-vat focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vat"
+              className="flex items-center gap-2.5 font-serif text-2xl tracking-tight hover:text-vat focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vat"
             >
+              <BrandMark className="size-6" />
               Parakh console
             </Link>
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/70">

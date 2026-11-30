@@ -8,9 +8,12 @@ export function DeleteAccountForm() {
   const [state, formAction, pending] = useActionState(deleteAccountAction, initialAuthFormState);
 
   return (
-    <form action={formAction} noValidate className="mt-4 space-y-4">
+    <form action={formAction} noValidate className="mt-5 space-y-4">
       <div>
-        <label htmlFor="confirmation" className="block text-sm font-semibold">
+        <label
+          htmlFor="confirmation"
+          className="block text-2xs font-semibold uppercase tracking-[0.16em] text-ink/65"
+        >
           Type DELETE to confirm
         </label>
         <input
@@ -24,14 +27,14 @@ export function DeleteAccountForm() {
           aria-describedby={
             state.fieldErrors.confirmation ? "confirmation-error" : "confirmation-hint"
           }
-          className="mt-2 w-full border border-ink/25 bg-white px-3 py-2.5 text-base text-ink outline-none focus:border-madder focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-madder"
+          className="field mt-2 border-madder/35 focus:border-madder"
         />
         {state.fieldErrors.confirmation ? (
-          <p id="confirmation-error" className="mt-1.5 text-sm text-madder">
+          <p id="confirmation-error" className="mt-2 text-sm text-madder">
             {state.fieldErrors.confirmation}
           </p>
         ) : (
-          <p id="confirmation-hint" className="mt-1.5 text-sm text-ink/70">
+          <p id="confirmation-hint" className="mt-2 text-2xs text-ink/70">
             This removes your account and every inspection you have made.
           </p>
         )}
@@ -40,7 +43,7 @@ export function DeleteAccountForm() {
       {state.error ? (
         <p
           role="alert"
-          className="border-l-2 border-madder pl-3 text-sm leading-relaxed text-madder"
+          className="rounded-xl border border-madder/30 bg-madder/5 px-4 py-3 text-sm leading-relaxed text-madder"
         >
           {state.error}
         </p>
@@ -49,7 +52,7 @@ export function DeleteAccountForm() {
       <button
         type="submit"
         disabled={pending}
-        className="bg-madder px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-madder disabled:cursor-wait disabled:opacity-70"
+        className="inline-flex min-h-11 items-center justify-center rounded-full bg-madder px-5 text-sm font-semibold text-paper transition-colors hover:bg-ink disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? "Deleting..." : "Delete my data"}
       </button>

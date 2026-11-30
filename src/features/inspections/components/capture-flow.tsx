@@ -167,8 +167,8 @@ export function CaptureFlow() {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-8">
-      <div className="border-y border-ink/20 py-4">
+    <form onSubmit={submit} className="space-y-7">
+      <div className="card-surface px-5 py-5 sm:px-6">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <p className="text-sm font-semibold text-ink">{t("progressTitle")}</p>
           <output aria-live="polite" className="text-sm tabular-nums text-ink/70">
@@ -176,7 +176,7 @@ export function CaptureFlow() {
           </output>
         </div>
         <div
-          className="mt-3 h-1.5 overflow-hidden bg-ink/10"
+          className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10"
           role="progressbar"
           aria-label={t("progressLabel")}
           aria-valuemin={0}
@@ -184,7 +184,7 @@ export function CaptureFlow() {
           aria-valuenow={ready.length}
         >
           <div
-            className="h-full bg-vat transition-[width]"
+            className="h-full rounded-full bg-vat transition-[width]"
             style={{ width: `${(ready.length / INSPECTION_ANGLES.length) * 100}%` }}
           />
         </div>
@@ -204,14 +204,14 @@ export function CaptureFlow() {
             <section
               key={angle}
               aria-labelledby={`${inputId}-title`}
-              className={`border p-4 sm:p-5 ${fieldError ? "border-madder" : "border-ink/20"}`}
+              className={`rounded-2xl border bg-white/75 p-4 shadow-[0_24px_50px_-50px_rgba(22,32,46,0.8)] sm:p-5 ${fieldError ? "border-madder" : "border-ink/10"}`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 id={`${inputId}-title`} className="font-serif text-xl">
                     {t(`angles.${angle}`)}
                   </h2>
-                  <p className="mt-1 text-2xs font-semibold uppercase tracking-wide text-ink/70">
+                  <p className="mt-1.5 inline-flex items-center rounded-full bg-paper-deep px-2 py-0.5 text-2xs font-medium text-ink/65">
                     {required ? t("required") : t("optional")}
                   </p>
                 </div>
@@ -224,7 +224,7 @@ export function CaptureFlow() {
 
               {shot ? (
                 <div className="mt-4">
-                  <div className="relative aspect-[4/3] overflow-hidden border border-ink/15 bg-ink/5">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-ink/10 bg-ink/5">
                     {/* Object URL previews are local to the browser; next/image cannot optimise them. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -239,7 +239,7 @@ export function CaptureFlow() {
                     <button
                       type="button"
                       onClick={() => inputs.current[angle]?.click()}
-                      className="min-h-11 border border-ink/30 px-3 text-sm font-semibold hover:border-vat hover:text-vat"
+                      className="min-h-10 rounded-full border border-ink/20 bg-white px-4 text-2xs font-semibold transition-colors hover:border-vat/50 hover:text-vat"
                     >
                       {t("retake")}
                     </button>
@@ -256,7 +256,7 @@ export function CaptureFlow() {
 
               <label
                 htmlFor={inputId}
-                className="mt-4 flex min-h-11 cursor-pointer items-center justify-center border border-dashed border-ink/35 px-3 text-sm font-semibold hover:border-vat hover:text-vat focus-within:border-vat focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-vat"
+                className="mt-4 flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-dashed border-ink/25 bg-paper/60 px-3 text-sm font-semibold transition-colors hover:border-vat/60 hover:bg-white hover:text-vat focus-within:border-vat focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-vat"
               >
                 {busyAngle === angle
                   ? t("preparingPhoto")
@@ -298,18 +298,18 @@ export function CaptureFlow() {
       {error ? (
         <p
           role="alert"
-          className="border-l-2 border-madder bg-madder/5 px-4 py-3 text-sm leading-relaxed text-madder"
+          className="rounded-xl border border-madder/30 bg-madder/5 px-4 py-3 text-sm leading-relaxed text-madder"
         >
           {error}
         </p>
       ) : null}
 
-      <div className="flex flex-col gap-4 border-t border-ink/20 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-t border-ink/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-lg text-sm leading-relaxed text-ink/65">{t("privateNote")}</p>
         <button
           type="submit"
           disabled={missing.length > 0 || submitting || Boolean(busyAngle)}
-          className="min-h-12 bg-vat px-5 text-sm font-semibold text-paper hover:bg-ink disabled:cursor-not-allowed disabled:bg-ink/35"
+          className="btn btn-primary min-h-12 disabled:cursor-not-allowed disabled:bg-ink/35 disabled:shadow-none"
         >
           {submitting ? t("submitting") : t("submit")}
         </button>

@@ -1,35 +1,64 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { BrandMark } from "./brand-mark";
 
-const linkClass = "underline decoration-ink/25 underline-offset-4 transition-colors hover:text-vat";
+const navLink =
+  "whitespace-nowrap rounded-full px-3 py-2 text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink";
+
+function ArrowIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className="size-3.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 8h9" />
+      <path d="m8.5 4.5 3.5 3.5-3.5 3.5" />
+    </svg>
+  );
+}
 
 export async function PublicHeader() {
   const t = await getTranslations("Nav");
 
   return (
-    <header className="border-b border-ink/15 print:hidden">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4 sm:px-8">
-        <Link href="/" className="font-serif text-2xl leading-none tracking-tight">
-          Parakh
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/80 backdrop-blur-xl print:hidden">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3 sm:px-8">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 rounded-full text-ink transition-colors hover:text-vat"
+        >
+          <BrandMark className="size-7" />
+          <span className="font-serif text-2xl leading-none tracking-tight">Parakh</span>
         </Link>
+
+        <div className="order-2 md:order-3">
+          <Link href="/sign-in" className="btn btn-primary btn-sm rounded-full">
+            {t("signIn")}
+            <ArrowIcon />
+          </Link>
+        </div>
+
         <nav
           aria-label={t("primary")}
-          className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"
+          className="nav-scroll order-3 -mx-5 flex w-[calc(100%+2.5rem)] items-center gap-1 overflow-x-auto px-5 md:order-2 md:mx-0 md:w-auto md:overflow-visible"
         >
-          <Link href="/crafts" className={linkClass}>
+          <Link href="/crafts" className={navLink}>
             {t("crafts")}
           </Link>
-          <Link href="/gi" className={linkClass}>
+          <Link href="/gi" className={navLink}>
             {t("gi")}
           </Link>
-          <Link href="/inspect" className={linkClass}>
+          <Link href="/inspect" className={navLink}>
             {t("inspect")}
           </Link>
-          <Link href="/inspections" className={linkClass}>
+          <Link href="/inspections" className={navLink}>
             {t("inspections")}
-          </Link>
-          <Link href="/sign-in" className={linkClass}>
-            {t("signIn")}
           </Link>
         </nav>
       </div>

@@ -12,6 +12,24 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
+function ArrowIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 8h9" />
+      <path d="m8.5 4.5 3.5 3.5-3.5 3.5" />
+    </svg>
+  );
+}
+
 export default async function InspectionsPage() {
   const t = await getTranslations("History");
   const viewer = await getViewer();
@@ -21,30 +39,32 @@ export default async function InspectionsPage() {
   });
 
   return (
-    <article className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-12">
-      <nav aria-label={t("breadcrumb")} className="text-sm text-ink/65">
-        <Link href="/" className="underline decoration-ink/25 underline-offset-4 hover:text-vat">
+    <article className="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-12">
+      <nav aria-label={t("breadcrumb")} className="text-sm text-ink/70">
+        <Link href="/" className="link-underline">
           Parakh
         </Link>{" "}
         <span aria-hidden="true">/</span> <span aria-current="page">{t("crumb")}</span>
       </nav>
 
-      <header className="mt-7 flex flex-wrap items-end justify-between gap-5 border-b border-ink/15 pb-7">
+      <header className="mt-7 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <h1 className="font-serif text-4xl leading-tight tracking-tight">{t("title")}</h1>
+          <p className="eyebrow">
+            <span aria-hidden="true" className="size-2 rounded-full bg-vat" />
+            {t("crumb")}
+          </p>
+          <h1 className="mt-4 font-serif text-4xl leading-[1.05] tracking-tight">{t("title")}</h1>
           <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-ink/70">
             {viewer.session ? t("accountIntro") : t("guestIntro")}
           </p>
         </div>
-        <Link
-          href="/inspect"
-          className="inline-flex min-h-11 items-center bg-vat px-4 text-sm font-semibold text-paper hover:bg-ink"
-        >
+        <Link href="/inspect" className="btn btn-primary btn-sm">
           {t("new")}
+          <ArrowIcon />
         </Link>
       </header>
 
-      <div className="mt-7">
+      <div className="mt-8">
         <HistoryList rows={rows} />
       </div>
     </article>
