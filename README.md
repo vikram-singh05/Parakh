@@ -6,11 +6,7 @@ Parakh produces a bounded report with feature observations, one calculated band,
 
 ## What it looks like
 
-| Landing page                                                                                                               | Inspection capture                                                                                                              | Craft record                                                                                                                                         |
-| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![Landing page with a Banarasi brocade reference photograph](docs/screenshots/landing.png)](docs/screenshots/landing.png) | [![Three required photograph slots in the inspection capture flow](docs/screenshots/inspect.png)](docs/screenshots/inspect.png) | [![Banarasi brocade craft record with GI status and visible-feature guidance](docs/screenshots/craft-detail.png)](docs/screenshots/craft-detail.png) |
-
-These are real screenshots from a local run, not mockups. The public pages use the curated JSON fallback when no database is connected; the report and curator flows need the external services listed below.
+Screenshots of the landing page, the inspection capture flow and a craft record are included with the course submission. The public pages use the curated JSON fallback when no database is connected; the report and curator flows need the external services listed below.
 
 ## Quick start
 
@@ -27,7 +23,7 @@ npm run dev
 
 Open <http://localhost:3000>. Public craft pages build from the reviewed JSON files without a database; `/gi`, sign-in, uploads and reports need the real services. See [Setup](#setup) for the complete configuration and [How to use Parakh](#how-to-use-parakh) for the buyer and curator flows.
 
-Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL/Neon with pgvector, Drizzle ORM, Better Auth, Vercel Blob and Gemini. The interface is English-only. The [project report](docs/Parakh_Project_Report.pdf) is included in the repository.
+Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL/Neon with pgvector, Drizzle ORM, Better Auth, Vercel Blob and Gemini. The interface is English-only. The project report is included with the course submission.
 
 ## What this project does
 
@@ -230,8 +226,6 @@ data/specimens/          Specimen manifests and provenance
 drizzle/                 Committed SQL migrations
 tests/unit/              Vitest tests
 tests/e2e/               Playwright tests
-docs/                    Architecture, decisions, evaluation, demo and viva notes
-docs/screenshots/        Real screenshots of the public pages from a local run
 ```
 
 Key design pieces:
@@ -281,7 +275,7 @@ Expected result: formatting passes, no TypeScript or ESLint errors, all unit tes
 Before a demo or submission:
 
 - Confirm `.env.local` is **not** included in the submitted folder or archive.
-- Exclude `node_modules/`, `.next/` and local logs; submit the source, `package-lock.json`, migrations, data and docs instead.
+- Exclude `node_modules/`, `.next/` and local logs; submit the source, `package-lock.json`, migrations and data instead.
 - Check that `ADMIN_EMAIL` is either set deliberately or blank.
 - Open `/`, `/crafts`, one craft detail, `/gi`, `/inspect`, `/privacy` and `/offline` once.
 - If you have a database, run `npm run verify-data` and check `/gi` shows published records rather than the database-unavailable state.
@@ -329,20 +323,6 @@ Start on another port, for example `npm run dev -- -p 3001`, and update `BETTER_
 - The interface is English-only. There is no language switcher or second message catalogue.
 
 </details>
-
-## Documentation
-
-- `docs/ARCHITECTURE.md` — system context, data model, routes, inspection engine
-- `docs/Parakh_Project_Report.pdf` — final print-ready project report (A4); the editable source is `docs/PROJECT_REPORT.md`
-- `docs/DECISIONS.md` — dated architecture and product decisions
-- `docs/DEPLOYMENT.md` — Neon/Vercel setup, migration order and smoke test
-- `docs/EVALUATION.md` — held-out dataset contract and metrics
-- `docs/PROJECT_REPORT.md` — course report
-- `docs/DEMO_SCRIPT.md` — short demo storyboard
-- `docs/VIVA_NOTES.md` — module notes, checkpoints and fixes
-- `docs/DESIGN.md` — design tokens, typography and layout
-- `docs/DATA_SOURCES.md` — provenance, sources and licences
-- `docs/AI_USAGE.md` — how AI assistance was used and reviewed
 
 ## Team
 

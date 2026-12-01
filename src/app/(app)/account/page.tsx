@@ -50,7 +50,17 @@ export default async function AccountPage() {
           <dt className="text-2xs font-semibold uppercase tracking-[0.16em] text-ink/65">Name</dt>
           <dd className="text-base text-ink/80">{account.name}</dd>
           <dt className="text-2xs font-semibold uppercase tracking-[0.16em] text-ink/65">Role</dt>
-          <dd className="text-base capitalize text-ink/80">{account.role}</dd>
+          <dd className="text-base capitalize text-ink/80">
+            {account.role}
+            {account.role === "curator" || account.role === "admin" ? (
+              <Link
+                href="/console"
+                className="ml-3 text-sm normal-case underline decoration-ink/25 underline-offset-4 hover:text-vat"
+              >
+                Open the curator console
+              </Link>
+            ) : null}
+          </dd>
         </dl>
 
         <section className="mt-4 rounded-3xl border border-madder/25 bg-surface/70 p-6 sm:p-7">

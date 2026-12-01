@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 
 type ResolvedTheme = "light" | "dark";
@@ -59,6 +60,14 @@ function getServerTheme(): ResolvedTheme {
   return "light";
 }
 
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (callback: () => void) => { finished: Promise<void> };
+};
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function SunIcon() {
   return (
     <svg
@@ -100,16 +109,35 @@ export function ThemeToggle() {
   const label = t(nextTheme === "dark" ? "switchToDark" : "switchToLight");
 
   function toggle() {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, nextTheme);
-    } catch {
-      /* the choice still applies for this page */
-    }
+    const commit = () => {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, nextTheme);
+      } catch {
+        /* the choice still applies for this page */
+      }
 
-    applyTheme(nextTheme);
+      applyTheme(nextTheme);
 
-    for (const listener of listeners) {
-      listener();
+      flushSync(() => {
+        for (const listener of listeners) {
+          listener();
+        }
+      });
+    };
+
+    const transitionDocument = document as ViewTransitionDocument;
+    const root = document.documentElement;
+
+    if (transitionDocument.startViewTransition && !prefersReducedMotion()) {
+      // Freeze colour transitions for the snapshot so no element is captured
+      // halfway between the old and new palette.
+      root.classList.add("theme-switching");
+      const transition = transitionDocument.startViewTransition(commit);
+      void transition.finished
+        .catch(() => undefined)
+        .finally(() => root.classList.remove("theme-switching"));
+    } else {
+      commit();
     }
   }
 
