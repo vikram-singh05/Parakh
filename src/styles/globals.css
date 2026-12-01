@@ -286,6 +286,17 @@
   transition: none !important;
 }
 
+/* Browsers without View Transitions get the same sweep as a coloured overlay. */
+.theme-reveal-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  clip-path: circle(0% at 100% 0);
+  transition: clip-path 560ms cubic-bezier(0.33, 1, 0.68, 1);
+  will-change: clip-path;
+}
+
 /* A theme change is revealed from the switch in the top-right corner,
    sweeping across the page towards the bottom-left. */
 ::view-transition-old(root),

@@ -150,6 +150,7 @@
     "guestNote": "A guest can run one inspection per day. An account keeps the report across devices and raises the daily allowance.",
     "howTitle": "Five photographs, in this order.",
     "howBody": "Overall, macro and reverse are required; border and label are optional. The app asks for the views that separate one craft from its nearest neighbour. It does not judge the object from a single frame.",
+    "howImagesNote": "Illustrative views of a Banarasi brocade. They show the framing only; they are not verified specimen photographs.",
     "views": {
       "overall": {
         "title": "Overall",

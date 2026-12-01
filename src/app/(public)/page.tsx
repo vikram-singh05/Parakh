@@ -8,14 +8,6 @@ import { landingPhotograph } from "@/features/crafts/reference-photograph";
 
 const captureOrder = ["overall", "macro", "reverse", "border", "label"] as const;
 
-const angleTone: Record<(typeof captureOrder)[number], string> = {
-  overall: "from-[#e8d9bd] to-[#d8c19a]",
-  macro: "from-[#ccd1f2] to-[#aeb7e6]",
-  reverse: "from-[#e6c6bc] to-[#d2a699]",
-  border: "from-[#c2dacf] to-[#a2c3b3]",
-  label: "from-[#e8d8b4] to-[#d2bc8a]",
-};
-
 function ArrowIcon({ className = "size-4" }: { className?: string }) {
   return (
     <svg
@@ -190,24 +182,21 @@ export default async function Home() {
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/65">
                   {t(`views.${angle}.note`)}
                 </p>
-                <div
-                  aria-hidden="true"
-                  className={`relative mt-5 h-12 overflow-hidden rounded-xl bg-gradient-to-br dark:opacity-80 ${angleTone[angle]}`}
-                >
-                  <span
-                    className="absolute inset-0 opacity-50"
-                    style={{
-                      backgroundImage:
-                        "repeating-linear-gradient(45deg, rgba(255,255,255,0.55) 0 2px, transparent 2px 9px)",
-                    }}
+                <div className="relative mt-5 aspect-[4/3] overflow-hidden rounded-xl bg-paper-deep">
+                  <Image
+                    src={`/images/capture/${angle}.jpg`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 88vw"
+                    className="object-cover"
                   />
-                  <span className="absolute inset-0 flex items-center justify-center font-serif text-2xl italic text-ink/25">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
               </li>
             ))}
           </ol>
+          <p className="mt-4 max-w-[62ch] text-2xs leading-relaxed text-ink/70">
+            {t("howImagesNote")}
+          </p>
         </section>
 
         <section className="border-t border-ink/10 py-14">

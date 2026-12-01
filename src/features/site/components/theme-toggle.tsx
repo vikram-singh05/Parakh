@@ -68,6 +68,29 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+function fallbackReveal(theme: ResolvedTheme, commit: () => void) {
+  if (document.querySelector(".theme-reveal-fallback")) {
+    return;
+  }
+
+  const overlay = document.createElement("div");
+
+  overlay.className = "theme-reveal-fallback";
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.style.backgroundColor = theme === "dark" ? "#0d141d" : "#faf7f1";
+  document.body.append(overlay);
+
+  void overlay.offsetWidth;
+  overlay.style.clipPath = "circle(150% at 100% 0)";
+
+  window.setTimeout(() => {
+    commit();
+    overlay.style.transition = "opacity 140ms ease";
+    overlay.style.opacity = "0";
+    window.setTimeout(() => overlay.remove(), 160);
+  }, 560);
+}
+
 function SunIcon() {
   return (
     <svg
@@ -128,7 +151,9 @@ export function ThemeToggle() {
     const transitionDocument = document as ViewTransitionDocument;
     const root = document.documentElement;
 
-    if (transitionDocument.startViewTransition && !prefersReducedMotion()) {
+    if (prefersReducedMotion()) {
+      commit();
+    } else if (transitionDocument.startViewTransition) {
       // Freeze colour transitions for the snapshot so no element is captured
       // halfway between the old and new palette.
       root.classList.add("theme-switching");
@@ -137,7 +162,7 @@ export function ThemeToggle() {
         .catch(() => undefined)
         .finally(() => root.classList.remove("theme-switching"));
     } else {
-      commit();
+      fallbackReveal(nextTheme, commit);
     }
   }
 
