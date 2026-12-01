@@ -72,7 +72,9 @@ export function SpecimenSheet({
         <div>
           <p className="text-2xs font-semibold text-ink/65">Angles recorded</p>
           <p className="mt-1 capitalize">
-            {specimen.angles.map((angle) => angle.angle).join(", ")}
+            {specimen.angles.length > 0
+              ? specimen.angles.map((angle) => angle.angle).join(", ")
+              : "No photographs recorded"}
           </p>
         </div>
         <div>

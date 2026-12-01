@@ -64,10 +64,6 @@ type ViewTransitionDocument = Document & {
   startViewTransition?: (callback: () => void) => { finished: Promise<void> };
 };
 
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 function fallbackReveal(theme: ResolvedTheme, commit: () => void) {
   if (document.querySelector(".theme-reveal-fallback")) {
     return;
@@ -78,6 +74,9 @@ function fallbackReveal(theme: ResolvedTheme, commit: () => void) {
   overlay.className = "theme-reveal-fallback";
   overlay.setAttribute("aria-hidden", "true");
   overlay.style.backgroundColor = theme === "dark" ? "#0d141d" : "#faf7f1";
+  // The site-wide Reduce Motion rule shortens transitions, but this sweep is
+  // the requested theme effect, so keep its duration.
+  overlay.style.setProperty("transition-duration", "700ms", "important");
   document.body.append(overlay);
 
   void overlay.offsetWidth;
@@ -88,7 +87,7 @@ function fallbackReveal(theme: ResolvedTheme, commit: () => void) {
     overlay.style.transition = "opacity 140ms ease";
     overlay.style.opacity = "0";
     window.setTimeout(() => overlay.remove(), 160);
-  }, 560);
+  }, 700);
 }
 
 function SunIcon() {
@@ -151,9 +150,7 @@ export function ThemeToggle() {
     const transitionDocument = document as ViewTransitionDocument;
     const root = document.documentElement;
 
-    if (prefersReducedMotion()) {
-      commit();
-    } else if (transitionDocument.startViewTransition) {
+    if (transitionDocument.startViewTransition) {
       // Freeze colour transitions for the snapshot so no element is captured
       // halfway between the old and new palette.
       root.classList.add("theme-switching");

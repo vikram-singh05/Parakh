@@ -1,20 +1,42 @@
 "use client";
 
-import { useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
 import { useTranslations } from "next-intl";
 import type { InspectionAngle } from "../angles";
 import type { ReportReference } from "../report-types";
 import { inspectionImageUrl, referenceImageUrl } from "../image-urls";
 
 type Point = { x: number; y: number };
+type Side = "photo" | "reference";
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 6;
 const START_ZOOM = 2.4;
 const ZOOM_STEP = 0.4;
+const LENS_SIZE = 132;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
+}
+
+function applyLens(lens: HTMLDivElement | null, rect: DOMRect, point: Point, zoom: number) {
+  if (!lens || rect.width === 0 || rect.height === 0) return;
+
+  const x = (point.x / 100) * rect.width;
+  const y = (point.y / 100) * rect.height;
+
+  lens.style.left = "0";
+  lens.style.top = "0";
+  lens.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+  lens.style.backgroundPosition = `${point.x}% ${point.y}%`;
+  lens.style.backgroundSize = `${zoom * 100}% auto`;
 }
 
 export function LoupeCompare({
@@ -33,31 +55,112 @@ export function LoupeCompare({
   shareToken: string | null;
 }) {
   const t = useTranslations("Report");
-  const [point, setPoint] = useState<Point>({ x: 50, y: 50 });
   const [zoom, setZoom] = useState(START_ZOOM);
   const [grid, setGrid] = useState(false);
   const [engaged, setEngaged] = useState(false);
+  const photoPanelRef = useRef<HTMLDivElement>(null);
+  const referencePanelRef = useRef<HTMLDivElement>(null);
+  const photoLensRef = useRef<HTMLDivElement>(null);
+  const referenceLensRef = useRef<HTMLDivElement>(null);
+  const pointRef = useRef<Point>({ x: 50, y: 50 });
+  const zoomRef = useRef(START_ZOOM);
+  const frameRef = useRef<number | null>(null);
+  const pendingRef = useRef<(Point & { side: Side }) | null>(null);
+  const engagedRef = useRef(false);
   const photoSrc = inspectionImageUrl(inspectionId, imageId, shareToken);
   const referenceSrc = referenceImageUrl(reference.referenceImageId);
 
-  function moveLens(event: PointerEvent<HTMLDivElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    setPoint({
-      x: clamp(((event.clientX - rect.left) / rect.width) * 100, 0, 100),
-      y: clamp(((event.clientY - rect.top) / rect.height) * 100, 0, 100),
-    });
+  const engage = useCallback(() => {
+    if (engagedRef.current) return;
+    engagedRef.current = true;
     setEngaged(true);
+  }, []);
+
+  const paintPoint = useCallback((point: Point) => {
+    const photoRect = photoPanelRef.current?.getBoundingClientRect();
+    const referenceRect = referencePanelRef.current?.getBoundingClientRect();
+
+    if (photoRect) {
+      applyLens(photoLensRef.current, photoRect, point, zoomRef.current);
+    }
+    if (referenceRect) {
+      applyLens(referenceLensRef.current, referenceRect, point, zoomRef.current);
+    }
+  }, []);
+
+  const flush = useCallback(() => {
+    frameRef.current = null;
+    const pending = pendingRef.current;
+    pendingRef.current = null;
+    if (!pending) return;
+
+    const panel = pending.side === "photo" ? photoPanelRef.current : referencePanelRef.current;
+    if (!panel) return;
+
+    const rect = panel.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const point = {
+      x: clamp(((pending.x - rect.left) / rect.width) * 100, 0, 100),
+      y: clamp(((pending.y - rect.top) / rect.height) * 100, 0, 100),
+    };
+    pointRef.current = point;
+    paintPoint(point);
+  }, [paintPoint]);
+
+  useEffect(() => {
+    paintPoint(pointRef.current);
+  }, [paintPoint]);
+
+  useEffect(() => {
+    const photo = photoPanelRef.current;
+    const referencePanel = referencePanelRef.current;
+    if (!photo || !referencePanel || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(() => paintPoint(pointRef.current));
+    observer.observe(photo);
+    observer.observe(referencePanel);
+    return () => observer.disconnect();
+  }, [paintPoint]);
+
+  useEffect(() => {
+    return () => {
+      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+    };
+  }, []);
+
+  function moveLens(event: PointerEvent<HTMLDivElement>, side: Side) {
+    engage();
+    pendingRef.current = { x: event.clientX, y: event.clientY, side };
+    if (frameRef.current === null) {
+      frameRef.current = window.requestAnimationFrame(flush);
+    }
   }
 
   function changeZoom(direction: 1 | -1) {
-    setZoom((current) => clamp(current + direction * ZOOM_STEP, MIN_ZOOM, MAX_ZOOM));
-    setEngaged(true);
+    const next = clamp(zoomRef.current + direction * ZOOM_STEP, MIN_ZOOM, MAX_ZOOM);
+    zoomRef.current = next;
+    setZoom(next);
+    paintPoint(pointRef.current);
+    engage();
   }
 
   function reset() {
-    setPoint({ x: 50, y: 50 });
+    pointRef.current = { x: 50, y: 50 };
+    zoomRef.current = START_ZOOM;
     setZoom(START_ZOOM);
-    setEngaged(true);
+    paintPoint(pointRef.current);
+    engage();
+  }
+
+  function nudge(dx: number, dy: number) {
+    const current = pointRef.current;
+    const next = {
+      x: clamp(current.x + dx, 0, 100),
+      y: clamp(current.y + dy, 0, 100),
+    };
+    pointRef.current = next;
+    paintPoint(next);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -66,16 +169,16 @@ export function LoupeCompare({
 
     switch (event.key) {
       case "ArrowLeft":
-        setPoint((current) => ({ ...current, x: clamp(current.x - step, 0, 100) }));
+        nudge(-step, 0);
         break;
       case "ArrowRight":
-        setPoint((current) => ({ ...current, x: clamp(current.x + step, 0, 100) }));
+        nudge(step, 0);
         break;
       case "ArrowUp":
-        setPoint((current) => ({ ...current, y: clamp(current.y - step, 0, 100) }));
+        nudge(0, -step);
         break;
       case "ArrowDown":
-        setPoint((current) => ({ ...current, y: clamp(current.y + step, 0, 100) }));
+        nudge(0, step);
         break;
       case "+":
       case "=":
@@ -97,37 +200,30 @@ export function LoupeCompare({
 
     if (handled) {
       event.preventDefault();
-      setEngaged(true);
+      engage();
     }
   }
 
-  function imagePanel(src: string, alt: string, label: string) {
-    const lensStyle: CSSProperties = {
-      width: 132,
-      height: 132,
-      left: `${point.x}%`,
-      top: `${point.y}%`,
-      transform: "translate(-50%, -50%)",
-      backgroundImage: engaged ? `url("${src}")` : undefined,
-      backgroundSize: `${zoom * 100}% auto`,
-      backgroundPosition: `${point.x}% ${point.y}%`,
-    };
+  function imagePanel(side: Side, src: string, alt: string, label: string) {
+    const panelRef = side === "photo" ? photoPanelRef : referencePanelRef;
+    const lensRef = side === "photo" ? photoLensRef : referenceLensRef;
 
     return (
       <div>
         <p className="mb-2 text-2xs font-semibold uppercase tracking-wide text-ink/70">{label}</p>
         <div
+          ref={panelRef}
           className="relative aspect-[4/3] touch-none overflow-hidden border border-ink/20 bg-ink/5"
           tabIndex={0}
           role="group"
           aria-label={`${label}: ${alt}. ${t("loupeHelp")}`}
-          onPointerMove={moveLens}
+          onPointerMove={(event) => moveLens(event, side)}
           onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId);
-            moveLens(event);
+            moveLens(event, side);
           }}
-          onPointerEnter={() => setEngaged(true)}
-          onFocus={() => setEngaged(true)}
+          onPointerEnter={engage}
+          onFocus={engage}
           onKeyDown={handleKeyDown}
         >
           {/* A plain img keeps the private image request's cookie and share token intact. */}
@@ -145,9 +241,14 @@ export function LoupeCompare({
             />
           ) : null}
           <div
+            ref={lensRef}
             aria-hidden="true"
-            className="pointer-events-none absolute rounded-full border-2 border-paper shadow-[0_0_0_1px_rgba(23,32,42,0.65)]"
-            style={lensStyle}
+            className="loupe-lens pointer-events-none absolute left-1/2 top-1/2 rounded-full border-2 border-paper shadow-[0_0_0_1px_rgba(23,32,42,0.65)]"
+            style={{
+              width: LENS_SIZE,
+              height: LENS_SIZE,
+              backgroundImage: `url("${src}")`,
+            }}
           />
           <p className="pointer-events-none absolute bottom-2 left-2 bg-night/85 px-2 py-1 text-2xs text-cream">
             {t(`angles.${imageAngle}`)} · {engaged ? `${zoom.toFixed(1)}×` : t("focusOrMove")}
@@ -194,7 +295,7 @@ export function LoupeCompare({
             aria-pressed={grid}
             onClick={() => {
               setGrid((current) => !current);
-              setEngaged(true);
+              engage();
             }}
             className={`min-h-11 border px-3 text-sm font-semibold ${
               grid ? "border-vat text-vat" : "border-ink/25 hover:border-vat hover:text-vat"
@@ -213,8 +314,14 @@ export function LoupeCompare({
       </div>
 
       <div className="mt-5 grid gap-5 md:grid-cols-2">
-        {imagePanel(photoSrc, imageAlt, t("yourPhoto", { angle: t(`angles.${imageAngle}`) }))}
         {imagePanel(
+          "photo",
+          photoSrc,
+          imageAlt,
+          t("yourPhoto", { angle: t(`angles.${imageAngle}`) }),
+        )}
+        {imagePanel(
+          "reference",
           referenceSrc,
           t("referenceAlt", {
             title: reference.specimenTitle,
