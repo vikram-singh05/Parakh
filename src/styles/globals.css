@@ -295,10 +295,13 @@
   transition: none !important;
 }
 
-/* The magnifier is moved with transforms from a rAF loop, not React state.
-   The initial rule keeps it centered until the first frame paints it. */
+/* The loupe is painted from a rAF loop in pixels, not React state.
+   These are the pre-hydration defaults. */
 .loupe-lens {
+  top: 0;
+  left: 0;
   background-position: 50% 50%;
+  background-repeat: no-repeat;
   background-size: 240% auto;
   transform: translate(-50%, -50%);
   will-change: transform;

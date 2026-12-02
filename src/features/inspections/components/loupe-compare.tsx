@@ -11,6 +11,7 @@ import {
 import { useTranslations } from "next-intl";
 import type { InspectionAngle } from "../angles";
 import type { ReportReference } from "../report-types";
+import { paintLoupe, type LensMedia } from "@/lib/loupe";
 import { inspectionImageUrl, referenceImageUrl } from "../image-urls";
 
 type Point = { x: number; y: number };
@@ -24,19 +25,6 @@ const LENS_SIZE = 132;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
-}
-
-function applyLens(lens: HTMLDivElement | null, rect: DOMRect, point: Point, zoom: number) {
-  if (!lens || rect.width === 0 || rect.height === 0) return;
-
-  const x = (point.x / 100) * rect.width;
-  const y = (point.y / 100) * rect.height;
-
-  lens.style.left = "0";
-  lens.style.top = "0";
-  lens.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-  lens.style.backgroundPosition = `${point.x}% ${point.y}%`;
-  lens.style.backgroundSize = `${zoom * 100}% auto`;
 }
 
 export function LoupeCompare({
@@ -63,6 +51,8 @@ export function LoupeCompare({
   const photoLensRef = useRef<HTMLDivElement>(null);
   const referenceLensRef = useRef<HTMLDivElement>(null);
   const pointRef = useRef<Point>({ x: 50, y: 50 });
+  const photoMediaRef = useRef<LensMedia | null>(null);
+  const referenceMediaRef = useRef<LensMedia | null>(null);
   const zoomRef = useRef(START_ZOOM);
   const frameRef = useRef<number | null>(null);
   const pendingRef = useRef<(Point & { side: Side }) | null>(null);
@@ -77,14 +67,28 @@ export function LoupeCompare({
   }, []);
 
   const paintPoint = useCallback((point: Point) => {
-    const photoRect = photoPanelRef.current?.getBoundingClientRect();
-    const referenceRect = referencePanelRef.current?.getBoundingClientRect();
-
-    if (photoRect) {
-      applyLens(photoLensRef.current, photoRect, point, zoomRef.current);
+    const photoPanel = photoPanelRef.current;
+    if (photoPanel) {
+      paintLoupe({
+        lens: photoLensRef.current,
+        panel: photoPanel.getBoundingClientRect(),
+        media: photoMediaRef.current,
+        point,
+        zoom: zoomRef.current,
+        size: LENS_SIZE,
+      });
     }
-    if (referenceRect) {
-      applyLens(referenceLensRef.current, referenceRect, point, zoomRef.current);
+
+    const referencePanel = referencePanelRef.current;
+    if (referencePanel) {
+      paintLoupe({
+        lens: referenceLensRef.current,
+        panel: referencePanel.getBoundingClientRect(),
+        media: referenceMediaRef.current,
+        point,
+        zoom: zoomRef.current,
+        size: LENS_SIZE,
+      });
     }
   }, []);
 
@@ -109,6 +113,21 @@ export function LoupeCompare({
   }, [paintPoint]);
 
   useEffect(() => {
+    // A cached image can finish before React attaches its load handler, so
+    // read the natural size once after mount as well.
+    const photo = photoPanelRef.current?.querySelector("img");
+    if (photo?.complete && photo.naturalWidth > 0) {
+      photoMediaRef.current = { width: photo.naturalWidth, height: photo.naturalHeight };
+    }
+
+    const referenceImage = referencePanelRef.current?.querySelector("img");
+    if (referenceImage?.complete && referenceImage.naturalWidth > 0) {
+      referenceMediaRef.current = {
+        width: referenceImage.naturalWidth,
+        height: referenceImage.naturalHeight,
+      };
+    }
+
     paintPoint(pointRef.current);
   }, [paintPoint]);
 
@@ -128,6 +147,20 @@ export function LoupeCompare({
       if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
     };
   }, []);
+
+  function handleImageLoad(side: Side, image: HTMLImageElement) {
+    const media =
+      image.naturalWidth > 0 && image.naturalHeight > 0
+        ? { width: image.naturalWidth, height: image.naturalHeight }
+        : null;
+
+    if (side === "photo") {
+      photoMediaRef.current = media;
+    } else {
+      referenceMediaRef.current = media;
+    }
+    paintPoint(pointRef.current);
+  }
 
   function moveLens(event: PointerEvent<HTMLDivElement>, side: Side) {
     engage();
@@ -228,7 +261,13 @@ export function LoupeCompare({
         >
           {/* A plain img keeps the private image request's cookie and share token intact. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} className="h-full w-full object-cover" draggable={false} />
+          <img
+            src={src}
+            alt={alt}
+            className="h-full w-full object-cover"
+            draggable={false}
+            onLoad={(event) => handleImageLoad(side, event.currentTarget)}
+          />
           {grid ? (
             <div
               aria-hidden="true"
@@ -243,13 +282,15 @@ export function LoupeCompare({
           <div
             ref={lensRef}
             aria-hidden="true"
-            className="loupe-lens pointer-events-none absolute left-1/2 top-1/2 rounded-full border-2 border-paper shadow-[0_0_0_1px_rgba(23,32,42,0.65)]"
+            className="loupe-lens pointer-events-none absolute rounded-full"
             style={{
               width: LENS_SIZE,
               height: LENS_SIZE,
               backgroundImage: `url("${src}")`,
             }}
-          />
+          >
+            <div className="size-full rounded-full border-2 border-paper shadow-[0_0_0_1px_rgba(23,32,42,0.65)]" />
+          </div>
           <p className="pointer-events-none absolute bottom-2 left-2 bg-night/85 px-2 py-1 text-2xs text-cream">
             {t(`angles.${imageAngle}`)} · {engaged ? `${zoom.toFixed(1)}×` : t("focusOrMove")}
           </p>

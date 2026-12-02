@@ -11,6 +11,7 @@ import {
   type PointerEvent,
 } from "react";
 import { useTranslations } from "next-intl";
+import { paintLoupe } from "@/lib/loupe";
 import type { ReferencePhotograph } from "../reference-photograph";
 
 type Point = { x: number; y: number };
@@ -43,19 +44,19 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
     setEngaged(true);
   }, []);
 
-  const applyPoint = useCallback((rect: DOMRect, point: Point) => {
-    const lens = lensRef.current;
-    if (!lens || rect.width === 0 || rect.height === 0) return;
-
-    const x = (point.x / 100) * rect.width;
-    const y = (point.y / 100) * rect.height;
-
-    lens.style.left = "0";
-    lens.style.top = "0";
-    lens.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-    lens.style.backgroundPosition = `${point.x}% ${point.y}%`;
-    lens.style.backgroundSize = `${zoomRef.current * 100}% auto`;
-  }, []);
+  const applyPoint = useCallback(
+    (rect: DOMRect, point: Point) => {
+      paintLoupe({
+        lens: lensRef.current,
+        panel: rect,
+        media: photograph,
+        point,
+        zoom: zoomRef.current,
+        size: LENS_SIZE,
+      });
+    },
+    [photograph],
+  );
 
   const paintPoint = useCallback(
     (point: Point) => {
@@ -227,7 +228,7 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
         <div
           ref={lensRef}
           aria-hidden="true"
-          className="loupe-lens pointer-events-none absolute left-1/2 top-1/2"
+          className="loupe-lens pointer-events-none absolute rounded-[1.1rem]"
           style={lensStyle}
         >
           <div className="size-full rounded-[1.1rem] border-2 border-white/95 shadow-[0_0_0_1px_rgba(22,32,46,0.5),0_16px_40px_-12px_rgba(0,0,0,0.55)]">
