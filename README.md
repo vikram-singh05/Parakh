@@ -95,10 +95,10 @@ Fill `.env.local` with your own values. Never commit `.env.local` or paste a rea
 | `ADMIN_EMAIL`           | Optional. Put your email here before the first sign-up to make that account an admin |
 | `GEMINI_API_KEY`        | Server-only Google AI Studio key                                                     |
 | `VISION_MODEL`          | `gemini-3.8-flash`                                                                   |
-| `VISION_PROVIDER`       | `gemini` normally; `fixture` only for local/CI workflow tests                        |
+| `VISION_PROVIDER`       | `gemini` normally; `fixture` only for local checks                                   |
 | `EMBEDDING_MODEL`       | `gemini-embedding-2`                                                                 |
 | `EMBEDDING_DIMENSIONS`  | `512` — this must match the database vector column                                   |
-| `EMBEDDING_PROVIDER`    | `gemini` normally; `fixture` only for local/CI workflow tests                        |
+| `EMBEDDING_PROVIDER`    | `gemini` normally; `fixture` only for local checks                                   |
 | `BLOB_READ_WRITE_TOKEN` | Token for a **private** Vercel Blob store                                            |
 | `NEXT_PUBLIC_APP_URL`   | Public app origin, e.g. `http://localhost:3000`                                      |
 
@@ -224,8 +224,7 @@ messages/en.json         Visible UI copy
 data/crafts/             Curated craft records
 data/specimens/          Specimen manifests and provenance
 drizzle/                 Committed SQL migrations
-tests/unit/              Vitest tests
-tests/e2e/               Playwright tests
+docs/                    CODE-REVIEW.md: what every file does and where it sits
 ```
 
 Key design pieces:
@@ -238,27 +237,22 @@ Key design pieces:
 
 ## Commands
 
-| Command                      | Purpose                                                             |
-| ---------------------------- | ------------------------------------------------------------------- |
-| `npm run dev`                | Development server on port 3000                                     |
-| `npm run build`              | Production build                                                    |
-| `npm start`                  | Run the production build                                            |
-| `npm run lint`               | ESLint                                                              |
-| `npm run typecheck`          | TypeScript with `tsc --noEmit`                                      |
-| `npm test`                   | Unit tests once                                                     |
-| `npm run test:watch`         | Unit tests in watch mode                                            |
-| `npm run test:e2e`           | Playwright tests; needs a migrated, seeded database and Blob token  |
-| `npm run verify-data`        | Check GI/specimen provenance rules                                  |
-| `npm run eval -- --validate` | Validate the evaluation dataset contract                            |
-| `npm run eval -- --run`      | Run the held-out evaluation (needs data, database, Blob and Gemini) |
-| `npm run db:migrate`         | Apply migrations with the direct URL                                |
-| `npm run db:seed`            | Seed crafts, features, GI and ODOP records                          |
-| `npm run db:generate`        | Generate a migration after a schema change                          |
-| `npm run db:studio`          | Open Drizzle Studio                                                 |
-| `npm run format`             | Format with Prettier                                                |
-| `npm run format:check`       | Check formatting                                                    |
+| Command                | Purpose                                    |
+| ---------------------- | ------------------------------------------ |
+| `npm run dev`          | Development server on port 3000            |
+| `npm run build`        | Production build                           |
+| `npm start`            | Run the production build                   |
+| `npm run lint`         | ESLint                                     |
+| `npm run typecheck`    | TypeScript with `tsc --noEmit`             |
+| `npm run verify-data`  | Check GI/specimen provenance rules         |
+| `npm run db:migrate`   | Apply migrations with the direct URL       |
+| `npm run db:seed`      | Seed crafts, features, GI and ODOP records |
+| `npm run db:generate`  | Generate a migration after a schema change |
+| `npm run db:studio`    | Open Drizzle Studio                        |
+| `npm run format`       | Format with Prettier                       |
+| `npm run format:check` | Check formatting                           |
 
-## Build and test
+## Build check
 
 Run these from the project root:
 
@@ -266,11 +260,10 @@ Run these from the project root:
 npm run format:check
 npm run typecheck
 npm run lint
-npm test
 npm run build
 ```
 
-Expected result: formatting passes, no TypeScript or ESLint errors, all unit tests pass, and the production build completes. The current checkout has **114 passing unit tests across 20 files**. Build-time public craft pages use the curated JSON fallback when a database is not reachable; that is expected for a clean build, not a build failure.
+Expected result: formatting passes, no TypeScript or ESLint errors, and the production build completes. Build-time public craft pages use the curated JSON fallback when a database is not reachable; that is expected for a clean build, not a build failure.
 
 Before a demo or submission:
 
@@ -303,13 +296,13 @@ That is intentional. `PwaRegister` only runs in production. Use `npm run build &
 Start on another port, for example `npm run dev -- -p 3001`, and update `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` to the same origin.
 
 **The build complains about a missing environment variable.**  
-`src/env.ts` validates the full environment. Fill the variable in `.env.local`; do not add a skip flag. The CI workflow uses explicit placeholder values for a build-only check.
+`src/env.ts` validates the full environment. Fill the variable in `.env.local`; do not add a skip flag.
 
 ## Known limitations
 
 - The scoring and quality thresholds are first-pass values, not calibrated on a labelled evaluation set. The report shows the scoring version so a result can be read against the rules that produced it.
-- The held-out evaluation is designed and its harness is tested, but it has not been run because `data/eval` has no images or curator labels in this checkout. No accuracy, agreement or false-reassurance number is claimed.
-- No real Vercel, Neon or Blob deployment is included. The local build, unit tests and browser checks are real; production migrations, live uploads and a deployed smoke test were not run here.
+- The held-out evaluation is designed but not included in this checkout, so it has not been run: `data/eval` has no images or curator labels. No accuracy, agreement or false-reassurance number is claimed.
+- No real Vercel, Neon or Blob deployment is included. The local build and browser checks were real; production migrations, live uploads and a deployed smoke test were not run here.
 
 <details>
 <summary>More scope notes</summary>

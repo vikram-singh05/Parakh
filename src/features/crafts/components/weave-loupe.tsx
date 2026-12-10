@@ -1,192 +1,41 @@
 "use client";
 
 import Image from "next/image";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type KeyboardEvent,
-  type PointerEvent,
-} from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { paintLoupe } from "@/lib/loupe";
+import { useLoupe } from "@/lib/use-loupe";
+import type { LensMedia } from "@/lib/loupe";
 import type { ReferencePhotograph } from "../reference-photograph";
 
-type Point = { x: number; y: number };
-
-const MIN_ZOOM = 1.4;
-const MAX_ZOOM = 5;
-const ZOOM_STEP = 0.4;
-const START_ZOOM = 2.4;
 const LENS_SIZE = 142;
 
-function clamp(value: number, min: number, max: number) {
-  return Math.min(Math.max(value, min), max);
-}
-
+/**
+ * The landing page magnifier: one photograph, one round glass. Pointer, zoom
+ * and keyboard behaviour come from `useLoupe`; this file draws the frame.
+ */
 export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) {
   const t = useTranslations("Loupe");
-  const [zoom, setZoom] = useState(START_ZOOM);
-  const [engaged, setEngaged] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const lensRef = useRef<HTMLDivElement>(null);
-  const pointRef = useRef<Point>({ x: 50, y: 50 });
-  const zoomRef = useRef(START_ZOOM);
-  const frameRef = useRef<number | null>(null);
-  const pendingRef = useRef<Point | null>(null);
-  const engagedRef = useRef(false);
+  const mediaRef = useRef<LensMedia | null>({
+    width: photograph.width,
+    height: photograph.height,
+  });
+  const targets = useMemo(() => [{ panel: panelRef, lens: lensRef, media: mediaRef }], []);
 
-  const engage = useCallback(() => {
-    if (engagedRef.current) return;
-    engagedRef.current = true;
-    setEngaged(true);
-  }, []);
+  const loupe = useLoupe({
+    targets,
+    size: LENS_SIZE,
+    minZoom: 1.4,
+    maxZoom: 5,
+    startZoom: 2.4,
+  });
 
-  const applyPoint = useCallback(
-    (rect: DOMRect, point: Point) => {
-      paintLoupe({
-        lens: lensRef.current,
-        panel: rect,
-        media: photograph,
-        point,
-        zoom: zoomRef.current,
-        size: LENS_SIZE,
-      });
-    },
-    [photograph],
-  );
-
-  const paintPoint = useCallback(
-    (point: Point) => {
-      const panel = panelRef.current;
-      if (!panel) return;
-      applyPoint(panel.getBoundingClientRect(), point);
-    },
-    [applyPoint],
-  );
-
-  const flush = useCallback(() => {
-    frameRef.current = null;
-    const pending = pendingRef.current;
-    pendingRef.current = null;
-    if (!pending) return;
-
-    const panel = panelRef.current;
-    if (!panel) return;
-
-    const rect = panel.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
-
-    const point = {
-      x: clamp(((pending.x - rect.left) / rect.width) * 100, 0, 100),
-      y: clamp(((pending.y - rect.top) / rect.height) * 100, 0, 100),
-    };
-    pointRef.current = point;
-    applyPoint(rect, point);
-  }, [applyPoint]);
-
-  useEffect(() => {
-    paintPoint(pointRef.current);
-  }, [paintPoint]);
-
-  useEffect(() => {
-    const panel = panelRef.current;
-    if (!panel || typeof ResizeObserver === "undefined") return;
-
-    const observer = new ResizeObserver(() => paintPoint(pointRef.current));
-    observer.observe(panel);
-    return () => observer.disconnect();
-  }, [paintPoint]);
-
+  // Warm the cache so the glass does not flash empty on the first move.
   useEffect(() => {
     const image = new window.Image();
     image.src = photograph.loupeSrc;
   }, [photograph.loupeSrc]);
-
-  useEffect(() => {
-    return () => {
-      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
-    };
-  }, []);
-
-  function moveLens(event: PointerEvent<HTMLDivElement>) {
-    engage();
-    pendingRef.current = { x: event.clientX, y: event.clientY };
-    if (frameRef.current === null) {
-      frameRef.current = window.requestAnimationFrame(flush);
-    }
-  }
-
-  function changeZoom(direction: 1 | -1) {
-    const next = clamp(zoomRef.current + direction * ZOOM_STEP, MIN_ZOOM, MAX_ZOOM);
-    zoomRef.current = next;
-    setZoom(next);
-    paintPoint(pointRef.current);
-    engage();
-  }
-
-  function reset() {
-    pointRef.current = { x: 50, y: 50 };
-    zoomRef.current = START_ZOOM;
-    setZoom(START_ZOOM);
-    paintPoint(pointRef.current);
-    engage();
-  }
-
-  function nudge(dx: number, dy: number) {
-    const current = pointRef.current;
-    const next = {
-      x: clamp(current.x + dx, 0, 100),
-      y: clamp(current.y + dy, 0, 100),
-    };
-    pointRef.current = next;
-    paintPoint(next);
-  }
-
-  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const step = event.shiftKey ? 8 : 3;
-    let handled = true;
-
-    switch (event.key) {
-      case "ArrowLeft":
-        nudge(-step, 0);
-        break;
-      case "ArrowRight":
-        nudge(step, 0);
-        break;
-      case "ArrowUp":
-        nudge(0, -step);
-        break;
-      case "ArrowDown":
-        nudge(0, step);
-        break;
-      case "+":
-      case "=":
-        changeZoom(1);
-        break;
-      case "-":
-        changeZoom(-1);
-        break;
-      case "0":
-        reset();
-        break;
-      default:
-        handled = false;
-    }
-
-    if (handled) {
-      event.preventDefault();
-      engage();
-    }
-  }
-
-  const lensStyle: CSSProperties = {
-    width: LENS_SIZE,
-    height: LENS_SIZE,
-    backgroundImage: `url("${photograph.loupeSrc}")`,
-  };
 
   return (
     <figure className="overflow-hidden rounded-3xl border border-ink/10 bg-surface shadow-[0_40px_80px_-50px_rgba(22,32,46,0.55)]">
@@ -197,14 +46,14 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
         role="group"
         aria-label={t("groupLabel")}
         aria-describedby="loupe-instructions"
-        onPointerMove={moveLens}
+        onPointerMove={(event) => loupe.move(event)}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
-          moveLens(event);
+          loupe.move(event);
         }}
-        onPointerEnter={engage}
-        onFocus={engage}
-        onKeyDown={handleKeyDown}
+        onPointerEnter={loupe.engage}
+        onFocus={loupe.engage}
+        onKeyDown={loupe.keyDown}
       >
         <Image
           src={photograph.src}
@@ -221,7 +70,7 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
             {t("reference")}
           </p>
           <p className="rounded-full bg-cream/90 px-3 py-1.5 text-2xs font-medium tabular-nums text-night shadow-sm backdrop-blur-sm">
-            {zoom.toFixed(1)}×
+            {loupe.zoom.toFixed(1)}×
           </p>
         </div>
 
@@ -229,7 +78,11 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
           ref={lensRef}
           aria-hidden="true"
           className="loupe-lens pointer-events-none absolute rounded-[1.1rem]"
-          style={lensStyle}
+          style={{
+            width: LENS_SIZE,
+            height: LENS_SIZE,
+            backgroundImage: `url("${photograph.loupeSrc}")`,
+          }}
         >
           <div className="size-full rounded-[1.1rem] border-2 border-white/95 shadow-[0_0_0_1px_rgba(22,32,46,0.5),0_16px_40px_-12px_rgba(0,0,0,0.55)]">
             <span className="absolute -left-px -top-px size-3 rounded-tl-[1.1rem] border-l-2 border-t-2 border-white" />
@@ -240,7 +93,7 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
         </div>
 
         <p className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-night/80 px-3 py-1.5 text-2xs text-cream backdrop-blur-sm">
-          {engaged ? `${zoom.toFixed(1)}× ${t("title")}` : t("move")}
+          {loupe.engaged ? `${loupe.zoom.toFixed(1)}× ${t("title")}` : t("move")}
         </p>
       </div>
 
@@ -258,7 +111,7 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
           <div className="flex items-center gap-1 rounded-full border border-ink/10 bg-paper/70 p-1">
             <button
               type="button"
-              onClick={() => changeZoom(-1)}
+              onClick={() => loupe.zoomBy(-1)}
               aria-label={t("zoomOut")}
               className="flex size-9 items-center justify-center rounded-full text-lg leading-none text-ink/70 transition-colors hover:bg-surface hover:text-ink"
             >
@@ -268,11 +121,11 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
               aria-live="polite"
               className="min-w-10 text-center text-2xs tabular-nums text-ink/70"
             >
-              {zoom.toFixed(1)}×
+              {loupe.zoom.toFixed(1)}×
             </output>
             <button
               type="button"
-              onClick={() => changeZoom(1)}
+              onClick={() => loupe.zoomBy(1)}
               aria-label={t("zoomIn")}
               className="flex size-9 items-center justify-center rounded-full text-lg leading-none text-ink/70 transition-colors hover:bg-surface hover:text-ink"
             >
