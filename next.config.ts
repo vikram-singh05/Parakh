@@ -48,10 +48,13 @@ const nextConfig: NextConfig = {
     qualities: [70, 75],
   },
   experimental: {
-    // The Tailwind bundle is small enough to inline on first load. This removes
-    // the render-blocking stylesheet request while keeping the header policy
-    // and the rest of the app unchanged.
-    inlineCss: true,
+    // Keep a visited page in the client router cache for a while, so a move
+    // back or forward shows the page at once instead of asking the server
+    // again. Public pages read the session cookie, so they render on demand.
+    staleTimes: {
+      dynamic: 30,
+      static: 180,
+    },
   },
   turbopack: {
     rules: {

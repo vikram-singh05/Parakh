@@ -32,6 +32,13 @@ export const auth = betterAuth({
   session: {
     expiresIn: 60 * 60 * 24 * 7,
     updateAge: 60 * 60 * 24,
+    // The header and the footer read the session on every page. A signed copy
+    // in a cookie makes that read free instead of a database round trip. The
+    // copy lasts five minutes, so a revoked session can stay valid that long.
+    cookieCache: {
+      enabled: true,
+      maxAge: 5 * 60,
+    },
   },
   advanced: {
     // Follow the scheme of the public URL. A browser drops a Secure cookie on

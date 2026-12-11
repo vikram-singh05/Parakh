@@ -24,11 +24,13 @@ function ArrowIcon() {
   );
 }
 
-export function SignInForm() {
+export function SignInForm({ next }: { next?: string | null }) {
   const [state, formAction, pending] = useActionState(signInAction, initialAuthFormState);
 
   return (
     <form action={formAction} noValidate className="space-y-5">
+      <input type="hidden" name="next" value={next ?? ""} />
+
       <div>
         <label htmlFor="email" className={labelClass}>
           Email

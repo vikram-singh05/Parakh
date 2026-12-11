@@ -152,12 +152,18 @@ export async function listVerifiedSpecimenParamsFromDb(): Promise<{ slug: string
 }
 
 export async function getVerifiedSpecimenCountsFromDb(): Promise<Record<string, number>> {
-  const rows = await db
-    .select({ slug: craft.slug, count: sql<number>`count(*)::int` })
-    .from(specimen)
-    .innerJoin(craft, eq(craft.id, specimen.craftId))
-    .where(eq(specimen.status, "verified"))
-    .groupBy(craft.slug);
+  return unstable_cache(
+    async () => {
+      const rows = await db
+        .select({ slug: craft.slug, count: sql<number>`count(*)::int` })
+        .from(specimen)
+        .innerJoin(craft, eq(craft.id, specimen.craftId))
+        .where(eq(specimen.status, "verified"))
+        .groupBy(craft.slug);
 
-  return Object.fromEntries(rows.map((row) => [row.slug, row.count]));
+      return Object.fromEntries(rows.map((row) => [row.slug, row.count]));
+    },
+    ["verified-specimen-counts"],
+    { tags: ["specimens"], revalidate: 3600 },
+  )();
 }

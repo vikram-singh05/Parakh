@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getSession } from "@/server/auth/session";
+import { AccountLink } from "./account-link";
 import { BrandMark } from "./brand-mark";
 
 const linkClass = "text-sm text-ink/70 transition-colors hover:text-vat";
@@ -51,9 +52,11 @@ export async function PublicFooter() {
               <Link href="/privacy" className={linkClass}>
                 {t("Nav.privacy")}
               </Link>
-              <Link href={session ? "/account" : "/sign-in"} className={linkClass}>
-                {session ? t("Nav.account") : t("Nav.signIn")}
-              </Link>
+              <AccountLink
+                signedIn={Boolean(session)}
+                label={session ? t("Nav.account") : t("Nav.signIn")}
+                className={linkClass}
+              />
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getSession } from "@/server/auth/session";
+import { AccountLink } from "./account-link";
 import { BrandMark } from "./brand-mark";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -41,13 +42,13 @@ export async function PublicHeader() {
 
         <div className="order-2 flex items-center gap-2 md:order-3">
           <ThemeToggle />
-          <Link
-            href={session ? "/account" : "/sign-in"}
+          <AccountLink
+            signedIn={Boolean(session)}
+            label={session ? t("account") : t("signIn")}
             className="btn btn-primary btn-sm rounded-full"
           >
-            {session ? t("account") : t("signIn")}
             <ArrowIcon />
-          </Link>
+          </AccountLink>
         </div>
 
         <nav

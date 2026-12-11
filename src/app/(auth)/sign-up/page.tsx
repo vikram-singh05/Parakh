@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { SignUpForm } from "@/features/accounts/components/sign-up-form";
+import { nextPathOrNull } from "@/lib/next-path";
+import { getSession } from "@/server/auth/session";
 
 export const metadata: Metadata = {
   title: "Create an account",
 };
 
-export default function SignUpPage() {
+type Props = { searchParams: Promise<{ next?: string | string[] }> };
+
+export default async function SignUpPage({ searchParams }: Props) {
+  const next = nextPathOrNull((await searchParams).next);
+
+  // A signed-in visitor has nothing to do on the sign-up form.
+  if (await getSession()) {
+    redirect(next ?? "/account");
+  }
+
   return (
     <>
       <p className="eyebrow w-fit">
@@ -20,7 +32,7 @@ export default function SignUpPage() {
         later.
       </p>
       <div className="card-surface mt-7 p-6 sm:p-7">
-        <SignUpForm />
+        <SignUpForm next={next} />
       </div>
     </>
   );

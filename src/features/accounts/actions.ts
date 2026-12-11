@@ -7,6 +7,7 @@ import type { ZodError } from "zod";
 import { auth } from "@/server/auth/auth";
 import { promoteConfiguredAdmin } from "@/server/auth/admin";
 import { requireSession } from "@/server/auth/session";
+import { nextPathOrDefault } from "@/lib/next-path";
 import { errorCode, logger } from "@/server/logger";
 import { consumeRateLimit } from "@/server/rate-limit";
 import { getIpHash } from "@/server/request-ip";
@@ -107,7 +108,7 @@ export async function signUpAction(
     };
   }
 
-  redirect("/account");
+  redirect(nextPathOrDefault(formData.get("next")));
 }
 
 export async function signInAction(
@@ -156,7 +157,7 @@ export async function signInAction(
     };
   }
 
-  redirect("/account");
+  redirect(nextPathOrDefault(formData.get("next")));
 }
 
 export async function signOutAction(): Promise<void> {
