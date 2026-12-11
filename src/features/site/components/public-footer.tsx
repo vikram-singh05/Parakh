@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getSession } from "@/server/auth/session";
 import { BrandMark } from "./brand-mark";
 
 const linkClass = "text-sm text-ink/70 transition-colors hover:text-vat";
 
 export async function PublicFooter() {
-  const t = await getTranslations();
+  const [t, session] = await Promise.all([getTranslations(), getSession()]);
 
   return (
     <footer className="mt-4 border-t border-ink/10 print:hidden">
@@ -50,8 +51,8 @@ export async function PublicFooter() {
               <Link href="/privacy" className={linkClass}>
                 {t("Nav.privacy")}
               </Link>
-              <Link href="/sign-in" className={linkClass}>
-                {t("Nav.signIn")}
+              <Link href={session ? "/account" : "/sign-in"} className={linkClass}>
+                {session ? t("Nav.account") : t("Nav.signIn")}
               </Link>
             </div>
           </div>

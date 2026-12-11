@@ -1,9 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { BrandMark } from "@/features/site/components/brand-mark";
 import { ThemeToggle } from "@/features/site/components/theme-toggle";
+import { getSession } from "@/server/auth/session";
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
+export const dynamic = "force-dynamic";
+
+export default async function AuthLayout({ children }: { children: React.ReactNode }) {
+  // A signed-in visitor has nothing to do on the sign-in or sign-up form.
+  if (await getSession()) {
+    redirect("/account");
+  }
+
   return (
     <main className="grid min-h-screen bg-paper text-ink lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
       <aside className="relative hidden overflow-hidden bg-night lg:block">

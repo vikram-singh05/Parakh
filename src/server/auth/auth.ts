@@ -34,9 +34,9 @@ export const auth = betterAuth({
     updateAge: 60 * 60 * 24,
   },
   advanced: {
-    // Better Auth defaults to secure cookies on HTTPS. Keep them secure in
-    // production even when a proxy forwards an http origin internally.
-    useSecureCookies: env.NODE_ENV === "production",
+    // Follow the scheme of the public URL. A browser drops a Secure cookie on
+    // http, so a production build served on http would never keep a session.
+    useSecureCookies: env.BETTER_AUTH_URL.startsWith("https://"),
   },
   // Must be the last plugin: it wires Better Auth's cookies into Next.js
   // `cookies()` for Server Actions and Route Handlers.

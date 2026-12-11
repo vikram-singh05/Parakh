@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getSession } from "@/server/auth/session";
 import { BrandMark } from "./brand-mark";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -25,7 +26,7 @@ function ArrowIcon() {
 }
 
 export async function PublicHeader() {
-  const t = await getTranslations("Nav");
+  const [t, session] = await Promise.all([getTranslations("Nav"), getSession()]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/80 backdrop-blur-xl print:hidden">
@@ -40,8 +41,11 @@ export async function PublicHeader() {
 
         <div className="order-2 flex items-center gap-2 md:order-3">
           <ThemeToggle />
-          <Link href="/sign-in" className="btn btn-primary btn-sm rounded-full">
-            {t("signIn")}
+          <Link
+            href={session ? "/account" : "/sign-in"}
+            className="btn btn-primary btn-sm rounded-full"
+          >
+            {session ? t("account") : t("signIn")}
             <ArrowIcon />
           </Link>
         </div>
