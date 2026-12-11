@@ -196,8 +196,6 @@ export async function createInspection(input: {
     };
   }
 
-  // Rank on every retrieved match. Trimming to the nearest few before the
-  // runner-up is known can hide another craft and falsely widen the margin.
   const uniqueMatches = dedupeMatches(allMatches);
   const ranking = rankCraftsBySimilarity(uniqueMatches);
   const identifiedCraftId = ranking.craft?.identified ? ranking.craft.craftId : null;
@@ -307,7 +305,6 @@ export async function createInspection(input: {
 export async function analyseInspection(inspectionId: string): Promise<AnalyseInspectionResult> {
   const startedAt = Date.now();
 
-  // Defence in depth: the route also checks this before spending model time.
   if (!(await requireInspectionOwner(inspectionId))) {
     return { ok: false, code: "NOT_FOUND", message: "That inspection does not exist." };
   }

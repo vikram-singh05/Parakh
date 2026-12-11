@@ -108,10 +108,6 @@ function confidenceFor(
   };
 }
 
-/**
- * The only function that chooses the band. The vision model returns
- * observations; it never supplies a band or a score to this function.
- */
 export function scoreInspection(
   input: ScoreInspectionInput,
   cfg: ScoringConfig = SCORING_CONFIG,

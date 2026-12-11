@@ -110,11 +110,6 @@ function composeGi(input: ComposeReportInput): ReportGi | null {
   };
 }
 
-/**
- * Compose from database rows and validated indicators. No field here comes
- * from the vision model except the per-feature observations that were checked
- * against the strict schema.
- */
 export function composeReport(input: ComposeReportInput): InspectionReport {
   const references = input.references.map((reference) => ({
     ...reference,

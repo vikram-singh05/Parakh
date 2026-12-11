@@ -28,11 +28,6 @@ function loadImage(file: File): Promise<HTMLImageElement> {
   });
 }
 
-/**
- * The browser reduces the long edge and quality before upload. The server
- * still validates the bytes and removes metadata; this is a bandwidth step,
- * not a trust boundary.
- */
 export async function compressInspectionImage(file: File): Promise<CompressedImage> {
   const image = await loadImage(file);
   const scale = Math.min(1, MAX_EDGE / Math.max(image.naturalWidth, image.naturalHeight));

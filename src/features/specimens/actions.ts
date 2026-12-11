@@ -296,9 +296,6 @@ export async function transitionSpecimenAction(
     return actionError("The specimen changed while this was open. Reload and try again.");
   }
 
-  // Only this craft's public specimen entry and the console pages change. The
-  // tag is deliberately narrow; revalidating the whole site would hide stale
-  // data but also throw away unrelated cached pages.
   revalidateTag(`craft-specimens:${row.craftSlug}`, "max");
   revalidateTag(`specimen:${row.id}`, "max");
   revalidatePath(`/crafts/${row.craftSlug}`);

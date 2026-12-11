@@ -137,8 +137,6 @@ export async function updateCraftAction(
 
   revalidateTag("crafts", "max");
   revalidateTag(`craft:${before.slug}`, "max");
-  // The GI directory shows the craft name, state and district, so this write
-  // also invalidates its tagged read.
   revalidateTag("gi-records", "max");
   revalidatePath("/console/crafts");
   revalidatePath(`/console/crafts/${parsed.data.id}`);

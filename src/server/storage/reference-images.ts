@@ -14,10 +14,6 @@ export const REFERENCE_IMAGE_BUCKET_PREFIX = "reference-images";
 
 export type StoredReferenceImage = StoredPrivateObject;
 
-/**
- * Reference images are private. The database stores the pathname, not a
- * public URL; reads go through the application once that route exists.
- */
 export async function storeReferenceImage(
   specimenId: string,
   bytes: Buffer,

@@ -6,10 +6,6 @@ import { auth } from "./auth";
 
 export type Session = typeof auth.$Infer.Session;
 
-/**
- * Read the session from the request cookies. React `cache` keeps one database
- * lookup per render pass, so a layout and a page can both ask for it.
- */
 export const getSession = cache(async (): Promise<Session | null> => {
   return auth.api.getSession({ headers: await headers() });
 });

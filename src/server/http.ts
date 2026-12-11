@@ -52,10 +52,6 @@ export function allowedOrigin(request: Request): boolean {
   ]).has(origin);
 }
 
-/**
- * Parse multipart form data only after counting the actual streamed bytes.
- * Content-Length is useful as an early reject but is not trusted as the cap.
- */
 export async function readFormDataWithLimit(request: Request, maxBytes: number): Promise<FormData> {
   const declaredLength = Number(request.headers.get("content-length") ?? "0");
 

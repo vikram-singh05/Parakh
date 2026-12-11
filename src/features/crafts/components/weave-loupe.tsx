@@ -9,10 +9,6 @@ import type { ReferencePhotograph } from "../reference-photograph";
 
 const LENS_SIZE = 142;
 
-/**
- * The landing page magnifier: one photograph, one round glass. Pointer, zoom
- * and keyboard behaviour come from `useLoupe`; this file draws the frame.
- */
 export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) {
   const t = useTranslations("Loupe");
   const panelRef = useRef<HTMLDivElement>(null);
@@ -31,7 +27,6 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
     startZoom: 2.4,
   });
 
-  // Warm the cache so the glass does not flash empty on the first move.
   useEffect(() => {
     const image = new window.Image();
     image.src = photograph.loupeSrc;

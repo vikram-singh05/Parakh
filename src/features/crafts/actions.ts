@@ -61,7 +61,6 @@ export async function setCraftVerificationAction(
   revalidatePath(`/console/crafts/${before.id}`);
   revalidatePath(`/crafts/${before.slug}`);
   revalidatePath("/");
-  // The GI directory joins craft rows, so its tagged read must follow this change.
   revalidateTag("gi-records", "max");
 
   return { error: null, message: `Craft marked ${parsed.data.status}.` };

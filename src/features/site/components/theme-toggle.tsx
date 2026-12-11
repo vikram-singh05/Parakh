@@ -30,9 +30,7 @@ function readTheme(): ResolvedTheme {
     if (saved === "light" || saved === "dark") {
       return saved;
     }
-  } catch {
-    /* storage can be unavailable in private modes */
-  }
+  } catch {}
 
   return systemTheme();
 }
@@ -74,8 +72,6 @@ function fallbackReveal(theme: ResolvedTheme, commit: () => void) {
   overlay.className = "theme-reveal-fallback";
   overlay.setAttribute("aria-hidden", "true");
   overlay.style.backgroundColor = theme === "dark" ? "#0d141d" : "#faf7f1";
-  // The site-wide Reduce Motion rule shortens transitions, but this sweep is
-  // the requested theme effect, so keep its duration.
   overlay.style.setProperty("transition-duration", "700ms", "important");
   document.body.append(overlay);
 
@@ -134,9 +130,7 @@ export function ThemeToggle() {
     const commit = () => {
       try {
         window.localStorage.setItem(STORAGE_KEY, nextTheme);
-      } catch {
-        /* the choice still applies for this page */
-      }
+      } catch {}
 
       applyTheme(nextTheme);
 
@@ -151,8 +145,6 @@ export function ThemeToggle() {
     const root = document.documentElement;
 
     if (transitionDocument.startViewTransition) {
-      // Freeze colour transitions for the snapshot so no element is captured
-      // halfway between the old and new palette.
       root.classList.add("theme-switching");
       const transition = transitionDocument.startViewTransition(commit);
       void transition.finished

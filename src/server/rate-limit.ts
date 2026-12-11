@@ -12,12 +12,6 @@ export type RateLimitResult = {
   retryAfterSeconds: number;
 };
 
-/**
- * A fixed window is intentionally simple: one row per key, reset at a known
- * time. The upsert is atomic, so the count cannot be lost between concurrent
- * requests. A sliding log would be more precise but needs one row per attempt;
- * this limit protects model spend and credential stuffing, not billing.
- */
 export async function consumeRateLimit(input: {
   scope: string;
   identifier: string;

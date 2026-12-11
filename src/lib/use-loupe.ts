@@ -11,23 +11,19 @@ import {
 } from "react";
 import { clamp, paintLoupe, type LensMedia, type LensPoint } from "./loupe";
 
-/** One photograph and the glass that shows part of it. */
 export type LoupeTarget = {
   panel: RefObject<HTMLDivElement | null>;
   lens: RefObject<HTMLDivElement | null>;
-  /** Natural size of the file. Leave it out when the size is known up front. */
   media?: RefObject<LensMedia | null>;
 };
 
 type LoupeOptions = {
   targets: LoupeTarget[];
-  /** Diameter of the glass in pixels. */
   size: number;
   minZoom: number;
   maxZoom: number;
   startZoom: number;
   step?: number;
-  /** Extra keys, for example a grid toggle. Return true when handled. */
   onExtraKey?: (key: string) => boolean;
 };
 
@@ -37,12 +33,6 @@ type LoupeState = {
   engaged: boolean;
 };
 
-/**
- * The pointer, zoom and keyboard behaviour of a magnifier.
- *
- * The pointer can move faster than the screen, so a move only stores the
- * cursor position and asks for one frame. The frame then paints every lens.
- */
 export function useLoupe({
   targets,
   size,
@@ -99,7 +89,6 @@ export function useLoupe({
     paint();
   }, [paint, targets]);
 
-  /** Call from `onPointerMove`. `index` says which photograph is under the pointer. */
   const move = useCallback(
     (event: PointerEvent<HTMLDivElement>, index = 0) => {
       engage();
@@ -149,7 +138,6 @@ export function useLoupe({
     engage();
   }, [engage, paint, startZoom]);
 
-  /** Call from `onKeyDown`. Arrow keys move, +/- zoom, 0 resets. */
   const keyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
       const amount = event.shiftKey ? 8 : 3;
@@ -190,7 +178,6 @@ export function useLoupe({
     [engage, nudge, onExtraKey, reset, zoomBy],
   );
 
-  // First paint after mount, and again when the panel or file changes.
   useEffect(() => {
     paint();
   }, [paint]);
@@ -220,7 +207,6 @@ export function useLoupe({
     zoomBy,
     reset,
     keyDown,
-    /** Paint again, for example after a photograph finishes loading. */
     repaint: paint,
   };
 }

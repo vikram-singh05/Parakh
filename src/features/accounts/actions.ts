@@ -54,8 +54,6 @@ async function limited(
     const result = await consumeRateLimit({ scope, identifier, limit, windowSeconds });
     return !result.allowed;
   } catch (error) {
-    // Authentication already depends on the same database. A temporary
-    // counter failure must not make every sign-in impossible.
     logger.warn("Authentication rate limit unavailable.", {
       scope,
       reason: errorCode(error),
@@ -97,7 +95,6 @@ export async function signUpAction(
     try {
       await promoteConfiguredAdmin(result.user.id, email);
     } catch (error) {
-      // The account is valid; an operator can promote it later if this fails.
       logger.warn("Could not apply the ADMIN_EMAIL bootstrap.", { reason: errorCode(error) });
     }
   } catch (error) {

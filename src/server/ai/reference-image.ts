@@ -34,11 +34,6 @@ export type NormalisedReferenceImage = {
   sourceType: AcceptedImageType;
 };
 
-/**
- * Decode and re-encode rather than trusting the upload's MIME header. `rotate`
- * applies the EXIF orientation, then sharp drops metadata on the way out, so
- * GPS and camera fields do not reach storage.
- */
 export async function normaliseReferenceImage(bytes: Buffer): Promise<NormalisedReferenceImage> {
   const sourceType = sniffImageType(bytes);
 

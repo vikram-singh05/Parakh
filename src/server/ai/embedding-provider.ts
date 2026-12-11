@@ -56,8 +56,6 @@ export function createGeminiEmbedder(options: {
 }
 
 export function createFixtureEmbedder(dimensions: number): ImageEmbedder {
-  // Deterministic unit-ish vector for local and CI workflow tests. It never
-  // represents visual similarity; only EMBEDDING_PROVIDER=fixture uses it.
   const values = Array.from({ length: dimensions }, (_, index) => {
     return ((index * 37 + 11) % 101) / 100;
   });

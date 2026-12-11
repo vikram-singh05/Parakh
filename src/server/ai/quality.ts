@@ -47,10 +47,6 @@ function laplacianVariance(data: Buffer, width: number, height: number): number 
   return Math.max(0, sumSquares / count - mean * mean);
 }
 
-/**
- * A small grayscale copy is enough to reject a photograph that cannot support a
- * comparison. These are heuristics, not a measure of photographic quality.
- */
 export async function qualityGate(bytes: Buffer, angle: InspectionAngle): Promise<QualityResult> {
   const { data, info } = await sharp(bytes, {
     failOn: "error",

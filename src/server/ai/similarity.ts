@@ -42,11 +42,6 @@ function mean(values: number[]): number {
   return values.reduce((total, value) => total + value, 0) / values.length;
 }
 
-/**
- * Similarity is aggregated per craft before any band is considered. A single
- * high-scoring reference cannot speak for a whole craft when another craft is
- * almost as close.
- */
 export function rankCraftsBySimilarity(
   matches: ReferenceMatch[],
   config: ScoringConfig = SCORING_CONFIG,

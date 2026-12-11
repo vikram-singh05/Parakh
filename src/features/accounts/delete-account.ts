@@ -4,12 +4,6 @@ import { db } from "@/server/db/client";
 import { inspection, inspectionImage, user } from "@/server/db/schema";
 import { deleteInspectionImages } from "@/server/storage/inspection-images";
 
-/**
- * Remove the account's inspection images and rows, then the user row. The
- * image store is external, so its deletion is attempted inside the database
- * transaction but cannot be rolled back with it. If the transaction fails, the
- * action reports failure rather than claiming the data is gone.
- */
 export async function deleteUserData(userId: string): Promise<void> {
   await db.transaction(async (tx) => {
     const images = await tx

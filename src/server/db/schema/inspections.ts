@@ -27,8 +27,7 @@ export const inspection = pgTable(
   "inspection",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    // Guests may run one inspection per day; their browser token is stored as
-    // a hash, never as the raw cookie value.
+
     userId: text("user_id").references(() => user.id, { onDelete: "cascade" }),
     guestTokenHash: text("guest_token_hash"),
     craftId: uuid("craft_id").references(() => craft.id, { onDelete: "set null" }),

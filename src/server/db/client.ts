@@ -5,7 +5,6 @@ import postgres from "postgres";
 import { env } from "@/env";
 import * as schema from "./schema";
 
-// Prefer IPv4 on dual-stack hosts so flaky IPv6 routes do not stall or fail DNS.
 setDefaultResultOrder("ipv4first");
 
 type SqlClient = ReturnType<typeof postgres>;

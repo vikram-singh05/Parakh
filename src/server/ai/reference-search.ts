@@ -5,18 +5,6 @@ import { craft, referenceImage, specimen } from "@/server/db/schema";
 import { SCORING_CONFIG } from "./scoring-config";
 import type { ReferenceMatch } from "./similarity";
 
-/**
- * Cosine distance is converted to similarity (1 - distance) in SQL. The query
- * only sees verified specimens, so a draft or retired reference cannot enter
- * a buyer's comparison.
- *
- * The candidate CTE runs the ORDER BY ... LIMIT against reference_image before
- * the joins. That is the shape pgvector's HNSW index can serve; ordering after
- * joining specimen/craft makes Postgres scan every vector and sort the result.
- * A larger candidate pool leaves room for references whose specimen is not
- * verified. If that pool is exhausted, retry with a wider pool rather than
- * silently returning fewer than the requested matches.
- */
 export async function searchReferenceImages(
   embedding: number[],
   limit = SCORING_CONFIG.craft.queryLimit,
@@ -36,8 +24,6 @@ export async function searchReferenceImages(
           distance: sql<number>`${distance}`.as("distance"),
         })
         .from(referenceImage)
-        // Reuse the projected distance instead of sending the 512-value vector
-        // twice; Postgres still resolves this to the HNSW-ordered expression.
         .orderBy(sql`"distance"`)
         .limit(candidateLimit),
     );

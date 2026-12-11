@@ -49,7 +49,6 @@ export type ReviewQueueRow = {
   requestedAt: Date;
 };
 
-/** One request-level check shared by the streamed report sections. */
 export const canReadInspection = cache(
   async (inspectionId: string, shareToken: string | null): Promise<boolean> => {
     const [access, viewer] = await Promise.all([getInspectionAccessRow(inspectionId), getViewer()]);

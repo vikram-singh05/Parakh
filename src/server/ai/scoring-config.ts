@@ -1,11 +1,5 @@
 export const SCORING_CONFIG_VERSION = "0.1.0";
 
-/**
- * One versioned file owns every threshold that changes a band. These values
- * are a first pass and have not been calibrated on a held-out evaluation set.
- * Store the version on every inspection so an old report can be read against
- * the rules that produced it.
- */
 export const SCORING_CONFIG = {
   version: SCORING_CONFIG_VERSION,
   craft: {

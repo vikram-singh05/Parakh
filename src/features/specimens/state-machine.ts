@@ -32,10 +32,6 @@ function isReviewer(actor: SpecimenActor): boolean {
   return actor.role === "curator" || actor.role === "admin";
 }
 
-/**
- * One place defines the lifecycle: draft -> verified -> retired. Verification
- * is a four-eyes action, so the creator can never supply the second pair.
- */
 export function transitionSpecimen(
   snapshot: SpecimenSnapshot,
   transition: SpecimenTransition,
