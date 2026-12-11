@@ -12,13 +12,14 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
 
-  const image = await getReferenceImageForRead(id);
-  if (!image) {
-    return NextResponse.json({ error: "Not found." }, { status: 404 });
-  }
-
+  let image;
   let stored;
   try {
+    image = await getReferenceImageForRead(id);
+    if (!image) {
+      return NextResponse.json({ error: "Not found." }, { status: 404 });
+    }
+
     stored = await readReferenceImage(image.storagePath);
   } catch (error) {
     return unexpectedApiError(

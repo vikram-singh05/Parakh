@@ -21,23 +21,25 @@ export async function GET(
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
 
-  const [access, viewer, image] = await Promise.all([
-    getInspectionAccessRow(id),
-    getViewer(),
-    getInspectionImageForRead(imageId),
-  ]);
-
-  if (!access || !image || image.inspectionId !== id) {
-    return NextResponse.json({ error: "Not found." }, { status: 404 });
-  }
-
-  const shareToken = new URL(request.url).searchParams.get(SHARE_PARAM);
-  if (!canViewInspection(access, viewer, shareToken)) {
-    return NextResponse.json({ error: "Not found." }, { status: 404 });
-  }
-
   let stored;
+  let mimeType = "image/webp";
   try {
+    const [access, viewer, image] = await Promise.all([
+      getInspectionAccessRow(id),
+      getViewer(),
+      getInspectionImageForRead(imageId),
+    ]);
+
+    if (!access || !image || image.inspectionId !== id) {
+      return NextResponse.json({ error: "Not found." }, { status: 404 });
+    }
+
+    const shareToken = new URL(request.url).searchParams.get(SHARE_PARAM);
+    if (!canViewInspection(access, viewer, shareToken)) {
+      return NextResponse.json({ error: "Not found." }, { status: 404 });
+    }
+
+    mimeType = image.mimeType;
     stored = await readInspectionImage(image.storagePath);
   } catch (error) {
     return unexpectedApiError(
@@ -53,7 +55,7 @@ export async function GET(
 
   return new Response(stored.stream, {
     headers: {
-      "Content-Type": stored.contentType || image.mimeType,
+      "Content-Type": stored.contentType || mimeType,
       "Content-Length": String(stored.size),
       "Cache-Control": "private, max-age=300",
       "Content-Disposition": "inline",

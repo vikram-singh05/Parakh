@@ -1,9 +1,8 @@
 import "server-only";
-import { del } from "@vercel/blob";
 import { eq } from "drizzle-orm";
-import { env } from "@/env";
 import { db } from "@/server/db/client";
 import { inspection, inspectionImage, user } from "@/server/db/schema";
+import { deleteInspectionImages } from "@/server/storage/inspection-images";
 
 /**
  * Remove the account's inspection images and rows, then the user row. The
@@ -20,10 +19,7 @@ export async function deleteUserData(userId: string): Promise<void> {
       .where(eq(inspection.userId, userId));
 
     if (images.length > 0) {
-      await del(
-        images.map((image) => image.storagePath),
-        { token: env.BLOB_READ_WRITE_TOKEN },
-      );
+      await deleteInspectionImages(images.map((image) => image.storagePath));
     }
 
     await tx.delete(inspection).where(eq(inspection.userId, userId));

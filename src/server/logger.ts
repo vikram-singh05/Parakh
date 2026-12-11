@@ -14,11 +14,12 @@ function write(level: "info" | "warn" | "error", message: string, context: LogCo
 }
 
 export function errorCode(error: unknown): string {
-  if (error && typeof error === "object" && "code" in error) {
-    const code = error.code;
-    if (typeof code === "string") {
-      return code;
+  let current: unknown = error;
+  for (let depth = 0; depth < 4 && current && typeof current === "object"; depth += 1) {
+    if ("code" in current && typeof current.code === "string") {
+      return current.code;
     }
+    current = "cause" in current ? current.cause : undefined;
   }
 
   return error instanceof Error ? error.name : "unknown";

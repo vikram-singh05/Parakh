@@ -27,6 +27,8 @@ export async function consumeRateLimit(input: {
   const key = rateLimitKey(input.scope, input.identifier);
   const now = new Date();
   const nextReset = new Date(now.getTime() + input.windowSeconds * 1000);
+  const nowIso = now.toISOString();
+  const nextResetIso = nextReset.toISOString();
 
   const [row] = await db
     .insert(rateLimit)
@@ -34,8 +36,8 @@ export async function consumeRateLimit(input: {
     .onConflictDoUpdate({
       target: rateLimit.key,
       set: {
-        count: sql<number>`case when ${rateLimit.resetAt} <= ${now} then 1 else ${rateLimit.count} + 1 end`,
-        resetAt: sql<Date>`case when ${rateLimit.resetAt} <= ${now} then ${nextReset} else ${rateLimit.resetAt} end`,
+        count: sql<number>`case when ${rateLimit.resetAt} <= ${nowIso}::timestamptz then 1 else ${rateLimit.count} + 1 end`,
+        resetAt: sql<Date>`case when ${rateLimit.resetAt} <= ${nowIso}::timestamptz then ${nextResetIso}::timestamptz else ${rateLimit.resetAt} end`,
       },
     })
     .returning({ count: rateLimit.count, resetAt: rateLimit.resetAt });

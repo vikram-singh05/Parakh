@@ -53,42 +53,58 @@ export async function POST(request: Request, { params }: RouteContext) {
     return jsonError(403, "CROSS_ORIGIN", "Uploads must come from this application.");
   }
 
-  const session = await getSession();
-
-  if (!session) {
-    return jsonError(401, "UNAUTHORIZED", "Sign in before uploading a reference image.");
-  }
-
-  if (!sessionHasRole(session, "curator", "admin")) {
-    return jsonError(
-      403,
-      "FORBIDDEN",
-      "Only a curator or administrator can upload reference images.",
-    );
-  }
-
-  const contentLength = Number(request.headers.get("content-length") ?? "0");
-  if (contentLength > MAX_REQUEST_BYTES) {
-    return jsonError(413, "PAYLOAD_TOO_LARGE", "That image is too large. Use an image under 4 MB.");
-  }
-
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) {
     return jsonError(404, "NOT_FOUND", "That specimen does not exist.");
   }
 
-  const [row] = await db
-    .select({ id: specimen.id, status: specimen.status, title: specimen.title })
-    .from(specimen)
-    .where(eq(specimen.id, id))
-    .limit(1);
+  let session: NonNullable<Awaited<ReturnType<typeof getSession>>>;
+  let row: { id: string; status: string; title: string } | undefined;
+  try {
+    const currentSession = await getSession();
 
-  if (!row) {
-    return jsonError(404, "NOT_FOUND", "That specimen does not exist.");
-  }
+    if (!currentSession) {
+      return jsonError(401, "UNAUTHORIZED", "Sign in before uploading a reference image.");
+    }
 
-  if (row.status !== "draft") {
-    return jsonError(409, "SPECIMEN_LOCKED", "Only a draft specimen accepts new images.");
+    if (!sessionHasRole(currentSession, "curator", "admin")) {
+      return jsonError(
+        403,
+        "FORBIDDEN",
+        "Only a curator or administrator can upload reference images.",
+      );
+    }
+
+    session = currentSession;
+
+    const contentLength = Number(request.headers.get("content-length") ?? "0");
+    if (contentLength > MAX_REQUEST_BYTES) {
+      return jsonError(
+        413,
+        "PAYLOAD_TOO_LARGE",
+        "That image is too large. Use an image under 4 MB.",
+      );
+    }
+
+    [row] = await db
+      .select({ id: specimen.id, status: specimen.status, title: specimen.title })
+      .from(specimen)
+      .where(eq(specimen.id, id))
+      .limit(1);
+
+    if (!row) {
+      return jsonError(404, "NOT_FOUND", "That specimen does not exist.");
+    }
+
+    if (row.status !== "draft") {
+      return jsonError(409, "SPECIMEN_LOCKED", "Only a draft specimen accepts new images.");
+    }
+  } catch (error) {
+    return unexpectedApiError(
+      error,
+      { route: "reference.upload", specimen: id },
+      "The reference image could not be stored.",
+    );
   }
 
   let formData: FormData;

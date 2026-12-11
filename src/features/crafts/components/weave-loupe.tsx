@@ -62,6 +62,7 @@ export function WeaveLoupe({ photograph }: { photograph: ReferencePhotograph }) 
           height={photograph.height}
           sizes="(min-width: 1024px) 44vw, 100vw"
           quality={70}
+          loading="eager"
           className="h-full w-full object-cover"
         />
 

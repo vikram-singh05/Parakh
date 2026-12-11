@@ -22,50 +22,50 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     return jsonError(404, "NOT_FOUND", "That inspection does not exist.");
   }
 
-  const owner = await requireInspectionOwner(parsed.data);
-  if (!owner) {
-    return jsonError(404, "NOT_FOUND", "That inspection does not exist.");
-  }
-
-  const ipHash = await getIpHash(request);
-  const actorKey = owner.row.userId ?? owner.row.guestTokenHash ?? ipHash;
-
   try {
-    const limits = await Promise.all([
-      consumeRateLimit({
-        scope: "analysis-inspection",
-        identifier: parsed.data,
-        limit: 3,
-        windowSeconds: 10 * 60,
-      }),
-      consumeRateLimit({
-        scope: "analysis-actor",
-        identifier: actorKey,
-        limit: 10,
-        windowSeconds: 60 * 60,
-      }),
-      consumeRateLimit({
-        scope: "analysis-ip",
-        identifier: ipHash,
-        limit: 30,
-        windowSeconds: 60 * 60,
-      }),
-    ]);
-    const blocked = limits.find((limit) => !limit.allowed);
-
-    if (blocked) {
-      return jsonError(
-        429,
-        "RATE_LIMITED",
-        "Too many analysis attempts. Wait before trying again.",
-        { "Retry-After": String(blocked.retryAfterSeconds) },
-      );
+    const owner = await requireInspectionOwner(parsed.data);
+    if (!owner) {
+      return jsonError(404, "NOT_FOUND", "That inspection does not exist.");
     }
-  } catch (error) {
-    logger.warn("Analysis rate limit unavailable.", { reason: errorCode(error) });
-  }
 
-  try {
+    const ipHash = await getIpHash(request);
+    const actorKey = owner.row.userId ?? owner.row.guestTokenHash ?? ipHash;
+
+    try {
+      const limits = await Promise.all([
+        consumeRateLimit({
+          scope: "analysis-inspection",
+          identifier: parsed.data,
+          limit: 3,
+          windowSeconds: 10 * 60,
+        }),
+        consumeRateLimit({
+          scope: "analysis-actor",
+          identifier: actorKey,
+          limit: 10,
+          windowSeconds: 60 * 60,
+        }),
+        consumeRateLimit({
+          scope: "analysis-ip",
+          identifier: ipHash,
+          limit: 30,
+          windowSeconds: 60 * 60,
+        }),
+      ]);
+      const blocked = limits.find((limit) => !limit.allowed);
+
+      if (blocked) {
+        return jsonError(
+          429,
+          "RATE_LIMITED",
+          "Too many analysis attempts. Wait before trying again.",
+          { "Retry-After": String(blocked.retryAfterSeconds) },
+        );
+      }
+    } catch (error) {
+      logger.warn("Analysis rate limit unavailable.", { reason: errorCode(error) });
+    }
+
     const result = await analyseInspection(parsed.data);
 
     if (result.ok) {
